@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>商流 · 户外零售双周报</title>
+  <style>{{STYLES}}</style>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="arrow" d="m9 5 7 7-7 7"/>
+    <path id="filter" d="M3 5h18l-7 8v6l-4 2v-8z"/>
+    <g id="calendar"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></g>
+    <g id="place"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></g>
+    <path id="box" d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>
+  </defs>
+</svg>
+<header>
+  <div class="frame pair">
+    <div class="brand row">
+      <svg viewBox="0 0 50 36" width="47" height="34" aria-hidden="true">
+        <path fill="#007460" d="M0 31 16 5l6 10-5 8-1-2-6 10Z"/>
+        <path fill="#163b41" d="M13 31 31 1l18 30H38L31 19l-7 12Z"/>
+        <path fill="#e46c37" d="M27 31l4-7 4 7Z"/>
+      </svg>
+      <strong>商流</strong><span>SALESFLOW</span><small>户外零售</small>
+    </div>
+    <div class="row tools"><span id="source"></span>
+      <button id="export" class="action" type="button" title="导出所有日期的八列原始订单，不受当前筛选影响">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出全量 CSV
+      </button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <section class="intro pair" aria-labelledby="title">
+    <div><h1 id="title">双周销售简报</h1><p id="scope" class="note" aria-live="polite"></p></div>
+    <form id="filters" autocomplete="off" aria-label="双期共用筛选">
+      <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#calendar"/></svg><select id="period" aria-label="本期时段"></select></label>
+      <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#place"/></svg><select id="region" aria-label="区域"><option value="">全部区域</option></select></label>
+      <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#box"/></svg><select id="product" aria-label="商品或品类"><option value="">全部商品</option></select></label>
+      <button type="button" class="action" id="resetFilters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg>重置</button>
+    </form>
+  </section>
+  <p id="empty" role="status" hidden>本期没有符合条件的订单，客单价无值。可调整筛选或重置。</p>
+  <dl class="metrics" aria-label="双周经营指标">
+    <div><dt>销售额 <span>元</span></dt><dd id="sales"></dd><dd class="note" id="oldSales"></dd></div>
+    <div><dt>毛利 <span>元</span></dt><dd id="profit"></dd><dd class="note" id="oldProfit"></dd></div>
+    <div><dt>客单价 <span>元</span></dt><dd id="average"></dd><dd class="note" id="oldAverage"></dd></div>
+    <div><dt>销售额环比</dt><dd id="growth"></dd><dd class="note" id="delta"></dd></div>
+  </dl>
+  <section class="analysis" aria-label="销售趋势与异常">
+    <div class="trend">
+      <div class="pair chart-title">
+        <h2>日销售额趋势 <small>元</small></h2>
+        <div class="legend"><span>本期</span><span>上期</span><span>异常</span></div>
+      </div>
+      <svg id="plot" tabindex="0" role="slider" aria-label="选择本期日期查看当日对照，左右键切换，Home 和 End 跳至首末日" aria-valuemin="1" aria-valuemax="14"></svg>
+      <div class="flags"><strong id="alertCount"></strong><div id="alerts"></div><span class="note">较 14 天前增减 ≥ 50% · 基数为零不判</span></div>
+    </div>
+    <aside id="detail" aria-label="单日对照">
+      <svg class="contours" viewBox="0 0 200 154" fill="none" stroke="currentColor" aria-hidden="true">
+        <path id="ridge" d="M5 156Q43 151 49 115T88 66C133 53 122 19 155 12S189 8 204-19"/>
+        <use href="#ridge" x="-13" y="-5"/><use href="#ridge" x="-26" y="-10"/><use href="#ridge" x="-39" y="-15"/>
+        <use href="#ridge" x="-52" y="-20"/><use href="#ridge" x="-65" y="-25"/><use href="#ridge" x="-78" y="-30"/>
+        <use href="#ridge" x="13" y="5"/><use href="#ridge" x="26" y="10"/><use href="#ridge" x="39" y="15"/>
+        <use href="#ridge" x="52" y="20"/><use href="#ridge" x="65" y="25"/><use href="#ridge" x="78" y="30"/>
+      </svg>
+      <div class="pair"><h2 id="focusDate"></h2>
+        <div class="nav">
+          <button type="button" id="prevDay" aria-label="前一天"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" id="nextDay" aria-label="后一天"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="row day-move" aria-live="polite"><b id="dayGrowth"></b><span class="note" id="dayStatus"></span></div>
+      <table aria-label="所选日与十四天前的对照"><thead><tr><th scope="col">单日对照 · 元</th><th scope="col" id="currentDate"></th><th scope="col" id="baseDate"></th></tr></thead><tbody id="daily"></tbody></table>
+      <div id="driver">
+        <span id="driverLabel" class="note"></span><b id="driverAmount" hidden></b>
+        <button type="button" id="driverFilter" title="按这组区域和商品筛选" hidden></button>
+      </div>
+    </aside>
+  </section>
+  <section class="ledger" aria-label="本期销售构成与订单明细">
+    <div class="composition">
+      <div class="pair"><h2>销售构成 <small>元</small></h2>
+        <div class="switch" id="dimension" role="group" aria-label="销售构成维度">
+          <button type="button" data-by="product" aria-pressed="true">商品</button><button type="button" data-by="region" aria-pressed="false">区域</button>
+        </div>
+      </div>
+      <div id="bars"></div>
+    </div>
+    <div class="records">
+      <div class="orderhead pair"><h2>订单明细 <small>元</small></h2>
+        <div class="row">
+          <div class="switch" id="view" role="group" aria-label="订单范围">
+            <button type="button" data-view="all" aria-pressed="true"></button><button type="button" data-view="day" aria-pressed="false"></button>
+          </div>
+          <div class="nav">
+            <button type="button" id="prevPage" aria-label="上一页"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span id="page" class="note" aria-live="polite"></span>
+            <button type="button" id="nextPage" aria-label="下一页"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <table id="orders" aria-label="筛选后的订单明细"><thead><tr><th>订单号<span class="compact">日期</span></th><th>日期</th><th>区域</th><th>商品<span class="compact">件数 / 区域</span></th><th>件数</th><th>销售额<span class="compact">成本</span></th><th>成本</th><th>毛利</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+<footer class="frame">
+  <details>
+    <summary>统计口径与样本说明</summary>
+    <p>所有记录均为合成的户外用品订单，一单一行，一单一种商品。销售额为每笔成交单价乘件数之和；毛利只扣除商品成本，不是净利润。客单价为销售额除以订单笔数，无订单时用“—”表示。</p>
+    <p>本期和前一个完整的 14 天使用相同筛选条件。环比为销售额差额除以上期销售额；上期为零时不计算。金额和百分比最终四舍五入至两位小数。</p>
+    <p>逐日对照 14 天前。对照额为正且未舍入的涨跌幅绝对值达到 50% 时标出异常。选日查看当日明细，不改变双周总额。单日对照下方给出同向增减额最大的区域与商品，点击组合可以同时筛选两期。</p>
+    <p>构成按本期总销售额计算，分组占比独立舍入。导出始终保留全部日期和八列原始数据，单价和单位成本以分计。</p>
+  </details>
+  <span id="range"></span>
+</footer>
+<script id="dataset" type="application/json">{{ROWS}}</script>
+<script>{{LOGIC}}</script>
+</body>
+</html>

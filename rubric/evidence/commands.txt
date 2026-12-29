@@ -1,0 +1,222 @@
+商流 | 本地重建与数据对照
+独立目录，UTF-8。目录名相对于题包根目录；$ 后是实际命令。退出码前为原始终端输出，空行表示命令无输出。
+复算和改价均用未改动的原表；生成物使用独立的新文件名。下载的 CSV 按状态另存于 rubric/。
+浏览器：Chrome/150.0.7871.24，file:// 离线打开，1365×768 与 390×844 桌面窄屏模拟，交互及下载记录见同目录 browser.json。
+下面是实际构建过程，开始时 reference/ 只有源码，没有成品。拿到成品的复验者从生成 check.html 开始，不必删除已有文件。
+第二次写 check.html、构建或核验 empty.csv 均为故意提供的反例，非零退出表示正确拒绝。
+命令按实际参数以 POSIX shell 可复制的引号展示。除说明的网页下载操作外，文件均由命令产生。
+
+[.] $ uname -sm
+Linux x86_64
+[exit 0]
+
+[.] $ python3 --version
+Python 3.13.15
+[exit 0]
+
+[reference] $ python3 pack_orders.py ../inputs/orders.csv SalesFlow.html
+
+[exit 0]
+
+[reference] $ python3 pack_orders.py ../inputs/orders.csv check.html
+
+[exit 0]
+
+[reference] $ cmp SalesFlow.html check.html
+
+[exit 0]
+
+[reference] $ sha256sum SalesFlow.html check.html
+bf0855f9ee497ef874790e442cc5139653169293ae453cf829df27949f03b638  SalesFlow.html
+bf0855f9ee497ef874790e442cc5139653169293ae453cf829df27949f03b638  check.html
+[exit 0]
+
+[reference] $ python3 pack_orders.py ../inputs/orders.csv check.html
+usage: pack_orders.py [-h] source target
+pack_orders.py: error: [Errno 17] File exists: 'check.html'
+[exit 2]
+
+[reference] $ cmp SalesFlow.html check.html
+
+[exit 0]
+
+[rubric] $ python3 recreate.py reproduced.csv
+
+[exit 0]
+
+[rubric] $ cmp reproduced.csv ../inputs/orders.csv
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py --out recomputed.json
+
+[exit 0]
+
+[rubric] $ cmp recomputed.json figures.json
+
+[exit 0]
+
+[rubric] $ sha256sum ../inputs/orders.csv figures.json
+09af5141c6ba655c62feac573b5b1f65249908c3fc4fb5a3c70d96c0a510bb54  ../inputs/orders.csv
+5c4dcbbdc34ae3c3d2d3776d1f702f5a49c03aff3b9bdd36632b90fdcaef470e  figures.json
+[exit 0]
+
+[rubric] $ python3 reconcile.py --raise-price SF02097 single.csv
+SF02097 单价 21521 → 21621 分，1 件
+[exit 0]
+
+[rubric] $ python3 reconcile.py --raise-price SF02101 pair.csv
+SF02101 单价 22237 → 22337 分，2 件
+[exit 0]
+
+[rubric] $ python3 reconcile.py --raise-price SF01902 holdout.csv
+SF01902 单价 29238 → 29338 分，2 件
+[exit 0]
+
+[rubric] $ python3 reconcile.py --raise-price SF01777 extra.csv
+SF01777 单价 29549 → 29649 分，2 件
+[exit 0]
+
+[rubric] $ python3 -c 'from pathlib import Path; f=Path('"'"'checklist.md'"'"').read_text(encoding='"'"'utf-8'"'"').split('"'"'```csv\n'"'"'); [Path(name+'"'"'.csv'"'"').write_bytes(s.split('"'"'```'"'"')[0].encode()) for name,s in zip(('"'"'threshold'"'"','"'"'buyer'"'"'),f[1:])]'
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py ../inputs/orders.csv --detail --out base-detail.json
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py single.csv single.html
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py single.csv --detail --out single-detail.json
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py pair.csv pair.html
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py pair.csv --detail --out pair-detail.json
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py holdout.csv holdout.html
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py holdout.csv --detail --out holdout-detail.json
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py extra.csv extra.html
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py extra.csv --detail --out extra-detail.json
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py threshold.csv threshold.html
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py threshold.csv --detail --out threshold-detail.json
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py buyer.csv buyer.html
+
+[exit 0]
+
+[rubric] $ python3 reconcile.py buyer.csv --detail --out buyer-detail.json
+
+[exit 0]
+
+[rubric] $ python3 -c 'from pathlib import Path; Path('"'"'empty.csv'"'"').write_bytes(Path('"'"'../inputs/orders.csv'"'"').read_bytes().splitlines(True)[0])'
+
+[exit 0]
+
+[rubric] $ python3 ../reference/pack_orders.py empty.csv empty.html
+usage: pack_orders.py [-h] source target
+pack_orders.py: error: 没有订单数据
+[exit 2]
+
+[rubric] $ python3 reconcile.py empty.csv --out empty.json
+核对失败：表中没有订单，不能判定一致或生成答案
+[exit 1]
+
+[rubric] $ python3 reconcile.py empty.csv --export empty.csv
+核对失败：表中没有订单，不能判定一致或生成答案
+[exit 1]
+
+浏览器全表导出。start 为桌面初始状态，download 为单日贡献组合筛选后，mobile 为窄屏下钻第二页。
+
+[rubric] $ python3 reconcile.py ../inputs/orders.csv --export base-start.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py ../inputs/orders.csv --export base-download.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py single.csv --export single-start.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py single.csv --export single-download.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py pair.csv --export pair-start.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py pair.csv --export pair-download.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py holdout.csv --export holdout-start.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py holdout.csv --export holdout-download.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py extra.csv --export extra-start.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py extra.csv --export extra-download.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py buyer.csv --export buyer-download.csv
+一致：7 笔，全部八列
+[exit 0]
+
+[rubric] $ python3 reconcile.py ../inputs/orders.csv --export base-mobile.csv
+一致：2268 笔，全部八列
+[exit 0]
+
+终端复核：原表与变式的本期汇总（单位为分）及异常日。
+
+[rubric] $ python3 -c 'import json; files=['"'"'base'"'"','"'"'single'"'"','"'"'pair'"'"','"'"'holdout'"'"','"'"'extra'"'"']; rows=[json.load(open(k+'"'"'-detail.json'"'"',encoding='"'"'utf-8'"'"'))['"'"'A'"'"'] for k in files]; [print(k,x['"'"'current'"'"']['"'"'count'"'"'],x['"'"'current'"'"']['"'"'sales'"'"'],x['"'"'current'"'"']['"'"'profit'"'"'],x['"'"'growth'"'"'],x['"'"'alerts'"'"']) for k,x in zip(files,rows)]'
+base 497 10318451 3620239 6.80 {'2026-11-21': '76.10', '2026-11-25': '-67.15'}
+single 497 10318551 3620339 6.80 {'2026-11-21': '76.10', '2026-11-25': '-67.14'}
+pair 497 10318651 3620439 6.80 {'2026-11-21': '76.10', '2026-11-25': '-67.12'}
+holdout 497 10318651 3620439 6.80 {'2026-11-21': '76.10', '2026-11-25': '-67.15'}
+extra 497 10318651 3620439 6.80 {'2026-11-21': '76.10', '2026-11-25': '-67.15'}
+[exit 0]
+
+[rubric] $ sha256sum base-start.csv base-download.csv base-mobile.csv
+d9abb0d6313e787c1cc2ea41e988a3340c976e50804d4797b8a29f2c1054183c  base-start.csv
+d9abb0d6313e787c1cc2ea41e988a3340c976e50804d4797b8a29f2c1054183c  base-download.csv
+d9abb0d6313e787c1cc2ea41e988a3340c976e50804d4797b8a29f2c1054183c  base-mobile.csv
+[exit 0]
+
+[.] $ python3 -c 'import platform, sqlite3; print(platform.python_implementation(),platform.python_version(),sqlite3.sqlite_version)'
+CPython 3.13.15 3.53.1
+[exit 0]
+

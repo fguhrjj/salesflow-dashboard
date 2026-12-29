@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1064" viewBox="0 0 1440 1064" role="img" aria-labelledby="title desc" xml:lang="zh-CN" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="15" fill="#17313b">
+  <title id="title">商流 · 双周销售简报的桌面与手机布局示意</title>
+  <desc id="desc">左侧桌面首屏先放范围、筛选和四项指标，再并排显示双期趋势与单日对照。下方为销售构成和订单明细。右侧手机按同一顺序向下排列，指标保留两列。绿实线表示本期，蓝灰虚线表示上期，橙环标注异常。可选日核对、按区域和单品组合筛选，或独立导出所有原始订单。示意图不含销售结果。</desc>
+  <rect width="1440" height="1064" fill="#f5f6f1"/>
+  <g aria-label="阅读说明与图例">
+    <text x="44" y="51" font-size="30" font-weight="700">双周销售简报 · 布局示意</text>
+    <text x="45" y="81" fill="#4c616a" font-size="16">仅示意信息层次与重排关系，不限定具体样式。</text>
+    <g transform="translate(718 55)" font-size="16">
+      <rect x="0" y="-9" width="18" height="18" rx="4" fill="#17313b"/>
+      <text x="30" y="6">核心信息</text>
+      <path d="M144 0h44" fill="none" stroke="#007460" stroke-width="4" stroke-linecap="round"/>
+      <text x="201" y="6">本期实线</text>
+      <path d="M315 0h46" fill="none" stroke="#61738c" stroke-width="3.5" stroke-dasharray="8 5"/>
+      <text x="373" y="6">上期虚线</text>
+      <circle cx="497" cy="0" r="8" fill="#fff" stroke="#c44620" stroke-width="3.5"/>
+      <text x="518" y="6">异常日标记</text>
+    </g>
+    <path d="M44 102H1396" fill="none" stroke="#b8c9c4"/>
+  </g>
+  <g aria-label="版式对照">
+    <path d="M46 119h24v15H46zM58 134v5m-7 0h14M1044 117h13v23h-13zM1049 136h3" stroke="#006d5a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="83" y="136" font-size="19" font-weight="700">桌面</text>
+    <text x="140" y="135" fill="#4c616a">首屏看全指标、趋势和单日对照</text>
+    <text x="1071" y="136" font-size="19" font-weight="700">手机</text>
+    <text x="1128" y="135" fill="#4c616a">指标双列，其余按顺序纵向滚动</text>
+  </g>
+  <g aria-label="桌面布局">
+    <rect x="44" y="154" width="964" height="794" rx="14" fill="#fff" stroke="#9cb4af" stroke-width="1.5"/>
+    <g aria-label="页头与全局筛选">
+      <path d="M66 195l14-22 8 12 6-8 12 18H95l-3-5-4 6-8-11-6 10Z" fill="#007460"/>
+      <text x="116" y="194" font-size="22" font-weight="700">商流</text>
+      <text x="171" y="193" font-family="sans-serif" font-size="15" letter-spacing="1.4" font-weight="700" fill="#006d5a">SALESFLOW</text>
+      <text x="746" y="192" fill="#4c616a">合成样本</text>
+      <rect x="826" y="168" width="160" height="36" rx="6" fill="#006d5a"/>
+      <path d="M849 177v12m-5-5 5 5 5-5m-12 5v4h14v-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="866" y="192" fill="#fff" font-weight="700">导出全量 CSV</text>
+      <path d="M45 216h962" stroke="#d1deda"/>
+      <text x="66" y="250" font-size="23" font-weight="700">双周销售简报</text>
+      <text x="67" y="275" fill="#4c616a">本期起止日期　/　上期起止日期</text>
+      <g fill="#fff" stroke="#a6bab8">
+        <rect x="432" y="235" width="138" height="39" rx="6"/>
+        <rect x="580" y="235" width="118" height="39" rx="6"/>
+        <rect x="708" y="235" width="177" height="39" rx="6"/>
+        <rect x="895" y="235" width="91" height="39" rx="6"/>
+      </g>
+      <text x="448" y="260">本期时段</text><text x="596" y="260">区域</text><text x="724" y="260">品类或商品</text>
+      <path d="M540 252l5 5 5-5m118 0 5 5 5-5m177 0 5 5 5-5" fill="none" stroke="#4c616a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="941" y="260" text-anchor="middle" fill="#006d5a" font-weight="700">重置</text>
+    </g>
+    <g aria-label="核心指标横排">
+      <rect x="66" y="294" width="920" height="88" rx="8" fill="#edf5f1"/>
+      <path d="M296 311v54m230-54v54m230-54v54" stroke="#c2d6cf"/>
+      <g font-size="17" font-weight="700">
+        <text x="87" y="324">销售额</text><text x="317" y="324">毛利</text><text x="547" y="324">客单价</text><text x="777" y="324">销售额环比</text>
+      </g>
+      <path d="M88 351h116m114 0h116m114 0h116m114 0h116" fill="none" stroke="#bad3c9" stroke-width="15"/>
+      <g fill="#4c616a"><text x="216" y="357">元</text><text x="446" y="357">元</text><text x="676" y="357">元</text><text x="906" y="357">%</text></g>
+    </g>
+    <g aria-label="双期趋势与异常日入口">
+      <rect x="66" y="397" width="590" height="296" rx="8" fill="#fff" stroke="#c8d6d2"/>
+      <text x="84" y="429" font-size="18" font-weight="700">日销售额趋势</text>
+      <path d="M377 423h33" stroke="#007460" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="419" y="429">本期</text>
+      <path d="M471 423h34" stroke="#61738c" stroke-width="3" stroke-dasharray="8 5"/>
+      <text x="514" y="429">上期</text>
+      <circle cx="575" cy="423" r="6" stroke="#c44620" stroke-width="3" fill="none"/>
+      <text x="591" y="429">异常</text>
+      <text x="85" y="463" fill="#4c616a">元</text>
+      <path d="M117 457H637M117 495H637M117 533H637M117 571H637" fill="none" stroke="#dce6e2" stroke-dasharray="4 5"/>
+      <path d="M117 453v156h520" fill="none" stroke="#a3b6b5" stroke-width="1.5"/>
+      <path d="M117 609v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6m40-6v6" stroke="#a3b6b5"/>
+      <g text-anchor="middle">
+        <rect x="237" y="495" width="280" height="77" rx="8" fill="#f5f8f6"/>
+        <text x="377" y="525" font-size="17" font-weight="700">双期按日对齐</text>
+        <text x="377" y="552" fill="#4c616a">选择本期日期，查看单日对照</text>
+      </g>
+      <text x="376" y="637" fill="#4c616a" text-anchor="middle">本期日期</text>
+      <circle cx="93" cy="668" r="6" stroke="#c44620" stroke-width="3" fill="none"/>
+      <text x="111" y="674" fill="#a23b1d" font-weight="700">异常日入口</text>
+      <text x="207" y="674" fill="#4c616a">按日期直接定位</text>
+    </g>
+    <g aria-label="选日后查看同一筛选下两天的差异">
+      <rect x="670" y="397" width="316" height="296" rx="8" fill="#fff" stroke="#97b8af"/>
+      <text x="687" y="429" font-size="18" font-weight="700">单日对照</text>
+      <text x="854" y="428" fill="#006d5a">所选日期</text>
+      <path d="M841 417l-6 6 6 6m88-12 6 6-6 6" fill="none" stroke="#006d5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="687" y="460" fill="#006d5a" font-weight="700">销售额日变动</text>
+      <path d="M889 454h61" stroke="#d5e5df" stroke-width="12"/>
+      <rect x="685" y="474" width="286" height="28" rx="3" fill="#f0f4f3"/>
+      <g fill="#4c616a"><text x="692" y="494">指标</text><text x="805" y="494">本期日</text><text x="894" y="494">对照日</text></g>
+      <text x="692" y="521">销售额</text><text x="692" y="545">毛利</text><text x="692" y="569">订单数</text><text x="692" y="593">客单价</text>
+      <path d="M806 516h43m46 0h43M806 540h43m46 0h43M806 564h43m46 0h43M806 588h43m46 0h43" stroke="#d9e4e1" stroke-width="7"/>
+      <path d="M686 608h284" stroke="#c8d6d2"/>
+      <text x="687" y="633" font-weight="700">同向变化最大的组合</text>
+      <text x="687" y="667" fill="#4c616a">区域 × 单品</text>
+      <rect x="855" y="645" width="114" height="32" rx="5" fill="#e3f2ec"/>
+      <text x="912" y="667" fill="#006d5a" font-weight="700" text-anchor="middle">筛选此组合</text>
+    </g>
+    <g aria-label="销售构成和本期或所选单日的订单明细">
+      <rect x="66" y="709" width="316" height="178" rx="8" fill="#fff" stroke="#c8d6d2"/>
+      <text x="84" y="741" font-size="18" font-weight="700">销售构成</text>
+      <text x="267" y="740" fill="#006d5a">商品 / 区域</text>
+      <g fill="#4c616a"><text x="84" y="777">名称</text><text x="244" y="777">金额</text><text x="319" y="777">占比</text></g>
+      <rect x="84" y="796" width="274" height="42" rx="5" fill="#f4f7f6" stroke="#afc2bc" stroke-dasharray="5 4"/>
+      <text x="221" y="823" text-anchor="middle" fill="#4c616a">水平条形图区</text>
+      <text x="84" y="868" fill="#4c616a">切换维度，查看本期构成</text>
+      <rect x="396" y="709" width="590" height="178" rx="8" fill="#fff" stroke="#c8d6d2"/>
+      <text x="414" y="741" font-size="18" font-weight="700">订单明细</text>
+      <text x="835" y="740" fill="#006d5a">本期 / 所选单日</text>
+      <rect x="412" y="755" width="558" height="30" rx="4" fill="#f0f4f3"/>
+      <g fill="#4c616a">
+        <text x="422" y="776">订单号</text><text x="503" y="776">日期</text><text x="568" y="776">区域</text><text x="627" y="776">商品</text>
+        <text x="699" y="776">件数</text><text x="758" y="776">销售额</text><text x="845" y="776">成本</text><text x="917" y="776">毛利</text>
+      </g>
+      <path d="M413 810h556m-556 25h556" stroke="#dae4e1"/>
+      <text x="414" y="868" fill="#4c616a">每页六条</text>
+      <g fill="#006d5a"><text x="813" y="868">上一页</text><text x="903" y="868">下一页</text></g>
+    </g>
+    <path d="M67 914l6 5-6 5" stroke="#4c616a" fill="none" stroke-width="2"/>
+    <text x="86" y="925" fill="#4c616a">统计口径与样本说明</text>
+  </g>
+  <g aria-label="手机布局，压缩展示滚动顺序">
+    <rect x="1040" y="154" width="356" height="794" rx="14" fill="#fff" stroke="#9cb4af" stroke-width="1.5"/>
+    <path d="M1057 193l12-19 7 10 5-7 10 16h-9l-3-4-3 5-7-10-5 9Z" fill="#007460"/>
+    <text x="1099" y="193" font-size="20" font-weight="700">商流</text>
+    <text x="1157" y="192" fill="#4c616a">合成样本</text>
+    <rect x="1241" y="168" width="138" height="36" rx="6" fill="#006d5a"/>
+    <text x="1310" y="192" text-anchor="middle" fill="#fff" font-weight="700">导出全量 CSV</text>
+    <path d="M1041 216h354" stroke="#d1deda"/>
+    <text x="1057" y="248" font-size="21" font-weight="700">双周销售简报</text>
+    <text x="1057" y="273" fill="#4c616a">本期与上期起止日期</text>
+    <g fill="#fff" stroke="#a6bab8">
+      <rect x="1057" y="289" width="156" height="35" rx="5"/><rect x="1223" y="289" width="156" height="35" rx="5"/>
+      <rect x="1057" y="332" width="156" height="35" rx="5"/><rect x="1223" y="332" width="156" height="35" rx="5"/>
+    </g>
+    <text x="1070" y="312">本期时段</text><text x="1236" y="312">区域</text><text x="1070" y="355">品类或商品</text>
+    <text x="1301" y="355" fill="#006d5a" font-weight="700" text-anchor="middle">重置</text>
+    <path d="M1186 304l5 5 5-5m156 0 5 5 5-5m-176 43 5 5 5-5" fill="none" stroke="#4c616a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1057" y="382" width="322" height="102" rx="7" fill="#edf5f1"/>
+    <path d="M1218 394v78m-147-39h294" stroke="#c2d6cf"/>
+    <g font-size="16" font-weight="700">
+      <text x="1072" y="414">销售额</text><text x="1234" y="414">毛利</text>
+      <text x="1072" y="464">客单价</text><text x="1234" y="464">销售额环比</text>
+    </g>
+    <rect x="1057" y="497" width="322" height="100" rx="7" fill="#fff" stroke="#c8d6d2"/>
+    <text x="1072" y="524" font-size="17" font-weight="700">日销售额趋势</text>
+    <path d="M1073 546h31" stroke="#007460" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="1114" y="552">本期</text>
+    <path d="M1171 546h33" stroke="#61738c" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="1213" y="552">上期</text>
+    <circle cx="1280" cy="546" r="6" stroke="#c44620" stroke-width="3" fill="none"/>
+    <text x="1296" y="552">异常</text>
+    <text x="1072" y="581" fill="#4c616a">点选日期，或从异常日入口定位</text>
+    <rect x="1057" y="610" width="322" height="93" rx="7" fill="#fff" stroke="#97b8af"/>
+    <text x="1072" y="637" font-size="17" font-weight="700">单日对照</text>
+    <text x="1273" y="637" fill="#006d5a">前后切日</text>
+    <text x="1072" y="663" fill="#4c616a">日变动与两天的四项指标</text>
+    <text x="1072" y="688" fill="#006d5a">查看并筛选区域 × 单品组合</text>
+    <rect x="1057" y="716" width="322" height="70" rx="7" fill="#fff" stroke="#c8d6d2"/>
+    <text x="1072" y="743" font-size="17" font-weight="700">销售构成</text>
+    <text x="1072" y="769" fill="#4c616a">商品 / 区域　·　金额与占比</text>
+    <rect x="1057" y="799" width="322" height="88" rx="7" fill="#fff" stroke="#c8d6d2"/>
+    <text x="1072" y="826" font-size="17" font-weight="700">订单明细</text>
+    <text x="1072" y="850" fill="#4c616a">本期 / 所选单日　·　翻页</text>
+    <text x="1072" y="873" fill="#4c616a">字段分行，避免整页横向滚动</text>
+    <path d="M1058 914l6 5-6 5" stroke="#4c616a" fill="none" stroke-width="2"/>
+    <text x="1077" y="925" fill="#4c616a">统计口径与样本说明</text>
+  </g>
+  <g aria-label="操作范围">
+    <path d="M44 970h1352" stroke="#b8c9c4"/>
+    <g fill="#006d5a" font-size="17" font-weight="700">
+      <text x="44" y="1000">选日核对</text>
+      <text x="487" y="1000">组合筛选</text>
+      <text x="929" y="1000">全量导出</text>
+    </g>
+    <g fill="#405964">
+      <text x="44" y="1028">按所选日期查看上期对应日，单日明细随之更新。</text>
+      <text x="487" y="1028">同时应用区域和单品条件，两期按相同条件重算。</text>
+      <text x="929" y="1028">保留所有日期的原始八列，不受筛选、选日和分页影响。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8298 @@
+{
+  "title": "商流 · 本地参考实现运行记录",
+  "scope": "解压包外的干净构建目录，离线 Chromium，桌面 1365×768 和 390×844 CSS 像素窄屏；非真机、非客户验收。浏览器取成品内嵌数据；独立复算只取原始 CSV。",
+  "method": "浏览器操作真实筛选、图表、键盘、按钮与下载。比较渲染文本、SVG 两条逐日线的坐标与异常环、逐行明细和完整下载。预先阻止 HTTP(S)。页面数值对照另一次运行的 reconcile.py --detail；grid 另以 SQLite 读取基准 CSV 独立汇总。",
+  "key": "base 原表，single、pair、holdout、extra 分别只改一笔成交单价，threshold 与 buyer 是验收表两份微表。cases 中 current 按销售额、毛利、客单价（元）和环比排列，prior 为上期前三项；deltaChecks 货币字段用整数分。dateHits.edges 对应原标签、实点文字左端结果、实点右端结果，days 为 14 个图中日点的选择结果。",
+  "checks": [
+    "新路径重建 CSV、HTML、独立答案，与原始表及成品一致；空表、重复编号、无效日期、件数、金额、品类、列数及禁止覆盖见命令和输入负例。",
+    "七份输入分别按 A–J 条件切换。每组核双期订单数和金额、客单价、环比、差额、28 个日点、异常、所选日、两种构成与各自条长、第一页逐行八项及分页边界。",
+    "五份完整输入各核对键盘选日和按钮、11/25 两页明细、组合筛选、还原与改价单。两份微表检查临界点、无基数、零价、亏损、并列、仅上期贡献和数字文本保真。",
+    "五份完整表各核初始、组合后导出，基准另核窄屏第二页；七笔补零微表核组合筛选后导出。先按订单号核八列文本，再比行序。",
+    "窄屏按 4 个周期、5 种区域条件、10 种商品条件连续操作 200 组；独立核对两期笔数、销售额、毛利和异常日期及整页宽度。"
+  ],
+  "outcome": "以下本地检查通过；未核接收方题库或用权决定。",
+  "sourceSHA256": {
+    "base": "09af5141c6ba655c62feac573b5b1f65249908c3fc4fb5a3c70d96c0a510bb54",
+    "single": "cd3e5102dab75b41dd9c96ab2700d5f029ec9abef38121466feb66aa38e7cc0b",
+    "pair": "a41afdb43eba1781c26779b94dbf0e372afa0aa7423993aa34196f73584e64c7",
+    "holdout": "2d0ba19ae1f4caf51b94dc42196952e525cf69e56f6f42050a9b0345cfd3d169",
+    "extra": "70f7b175a475a951d25de8867be984b74d632569363b250a9050ca2cd20a2691",
+    "threshold": "1641dbafcc933d72cde0602e5fe453b05b394b9a39ddc7d4232265dcc44fed93",
+    "buyer": "2a060b89afffbbd9197d54de23b11f33d21f29018c3e0ae273cf91753a46efb1"
+  },
+  "htmlSHA256": {
+    "base": "bf0855f9ee497ef874790e442cc5139653169293ae453cf829df27949f03b638",
+    "single": "06f396d527c85117f77850d03d329b1076f50ce4e2564bec02882e9feaa366ac",
+    "pair": "7d3218c67100b2d4d098c84a05720eebd25a62b5eb83b63b0f18ad68b06dc2a4",
+    "holdout": "246de3b1b37a32159f121f34b6872ae3147ccfb196e75e1d8077d7bf9a98118b",
+    "extra": "5d74c24f416f4c7ae4d5bd3737219531a5c9963f77b5ee0b3b31455be427212d",
+    "threshold": "4b285e4099035af8582fdd8b6327391d17116ca0ee6479daecaaf4e77bbf6e93",
+    "buyer": "3aee1031f325af324eeca4ea3bd566142ed640bd0620978984f4f335b1af2e9f"
+  },
+  "deltaChecks": {
+    "single": {
+      "id": "SF02097",
+      "qty": 1,
+      "unitBefore": 21521,
+      "unitAfter": 21621,
+      "day": "2026-11-25",
+      "daySales": 241939,
+      "dayProfit": 80433,
+      "dayGrowth": "-67.14",
+      "periodSales": 10318551,
+      "periodProfit": 3620339,
+      "priorSales": 9661852,
+      "hit": "G",
+      "unchanged": "H"
+    },
+    "pair": {
+      "id": "SF02101",
+      "qty": 2,
+      "unitBefore": 22237,
+      "unitAfter": 22337,
+      "day": "2026-11-25",
+      "daySales": 242039,
+      "dayProfit": 80533,
+      "dayGrowth": "-67.12",
+      "periodSales": 10318651,
+      "periodProfit": 3620439,
+      "priorSales": 9661852,
+      "hit": "G",
+      "unchanged": "H"
+    },
+    "holdout": {
+      "id": "SF01902",
+      "qty": 2,
+      "unitBefore": 29238,
+      "unitAfter": 29338,
+      "day": "2026-11-20",
+      "daySales": 749989,
+      "dayProfit": 262506,
+      "dayGrowth": "9.61",
+      "periodSales": 10318651,
+      "periodProfit": 3620439,
+      "priorSales": 9661852,
+      "hit": "J",
+      "unchanged": "H"
+    },
+    "extra": {
+      "id": "SF01777",
+      "qty": 2,
+      "unitBefore": 29549,
+      "unitAfter": 29649,
+      "day": "2026-11-16",
+      "daySales": 646697,
+      "dayProfit": 229784,
+      "dayGrowth": "44.46",
+      "periodSales": 10318651,
+      "periodProfit": 3620439,
+      "priorSales": 9661852,
+      "hit": "H",
+      "unchanged": "G"
+    }
+  },
+  "invalidInputs": {
+    "exitCodeColumns": [
+      "pack_orders.py",
+      "reconcile.py"
+    ],
+    "cases": {
+      "bad_code": [
+        2,
+        1
+      ],
+      "bad_date": [
+        2,
+        1
+      ],
+      "outside": [
+        2,
+        1
+      ],
+      "bad_iso": [
+        2,
+        1
+      ],
+      "bad_market": [
+        2,
+        1
+      ],
+      "bad_class": [
+        2,
+        1
+      ],
+      "bad_product": [
+        2,
+        1
+      ],
+      "zero_qty": [
+        2,
+        1
+      ],
+      "negative_qty": [
+        2,
+        1
+      ],
+      "unsafe_count": [
+        2,
+        1
+      ],
+      "negative_price": [
+        2,
+        1
+      ],
+      "negative_cost": [
+        2,
+        1
+      ],
+      "decimal_price": [
+        2,
+        1
+      ],
+      "huge": [
+        2,
+        1
+      ],
+      "duplicate": [
+        2,
+        1
+      ],
+      "missing": [
+        2,
+        1
+      ],
+      "extra": [
+        2,
+        1
+      ],
+      "bad_header": [
+        2,
+        1
+      ],
+      "no_header": [
+        2,
+        1
+      ]
+    }
+  },
+  "time": "2026-12-28T15:59:11.406Z",
+  "finishedAt": "2026-12-28T16:04:04.008Z",
+  "engine": "Chrome/150.0.7871.24",
+  "browserErrors": 0,
+  "httpRequests": 0,
+  "measurements": {
+    "base": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "103,184.51",
+            "36,202.39",
+            "207.61",
+            "+6.80%"
+          ],
+          "prior": [
+            "上期 96,618.52",
+            "上期 33,967.84",
+            "上期 210.04"
+          ],
+          "orders": [
+            497,
+            460
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/21",
+          "productGroups": 6,
+          "areaGroups": 4
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "3,474.86",
+            "1,176.20",
+            "315.90",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            11,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "−100.00%"
+          ],
+          "prior": [
+            "上期 5,579.66",
+            "上期 1,874.58",
+            "上期 278.98"
+          ],
+          "orders": [
+            0,
+            20
+          ],
+          "alertCount": 12,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "5,718.10",
+            "2,084.49",
+            "129.96",
+            "+10.25%"
+          ],
+          "prior": [
+            "上期 5,186.41",
+            "上期 1,884.89",
+            "上期 140.17"
+          ],
+          "orders": [
+            44,
+            37
+          ],
+          "alertCount": 10,
+          "dayPairs": 14,
+          "firstDay": "本期 10/05",
+          "productGroups": 2,
+          "areaGroups": 1
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "5,903.81",
+            "1,874.16",
+            "196.79",
+            "−8.23%"
+          ],
+          "prior": [
+            "上期 6,432.92",
+            "上期 2,079.73",
+            "上期 214.43"
+          ],
+          "orders": [
+            30,
+            30
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/06",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "7,545.97",
+            "2,521.30",
+            "251.53",
+            "+3.67%"
+          ],
+          "prior": [
+            "上期 7,278.98",
+            "上期 2,412.80",
+            "上期 259.96"
+          ],
+          "orders": [
+            30,
+            28
+          ],
+          "alertCount": 9,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "45,110.75",
+            "15,857.16",
+            "205.99",
+            "+25.93%"
+          ],
+          "prior": [
+            "上期 35,823.11",
+            "上期 12,628.06",
+            "上期 208.27"
+          ],
+          "orders": [
+            219,
+            172
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 6,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "43,804.52",
+            "14,596.64",
+            "268.74",
+            "+30.09%"
+          ],
+          "prior": [
+            "上期 33,672.14",
+            "上期 11,289.62",
+            "上期 267.24"
+          ],
+          "orders": [
+            163,
+            126
+          ],
+          "alertCount": 6,
+          "dayPairs": 14,
+          "firstDay": "本期 10/19",
+          "productGroups": 2,
+          "areaGroups": 4
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "6,671.89",
+            "2,273.97",
+            "351.15",
+            "+53.38%"
+          ],
+          "prior": [
+            "上期 4,349.80",
+            "上期 1,484.95",
+            "上期 334.60"
+          ],
+          "orders": [
+            19,
+            13
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        }
+      ],
+      "navigation": [
+        [
+          "ArrowRight",
+          "本期 11/22"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/21"
+        ],
+        [
+          "Home",
+          "本期 11/16"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/16"
+        ],
+        [
+          "End",
+          "本期 11/29"
+        ],
+        [
+          "ArrowRight",
+          "本期 11/29"
+        ],
+        [
+          "#prevDay",
+          "本期 11/28"
+        ],
+        [
+          "#nextDay",
+          "本期 11/29"
+        ]
+      ],
+      "detail": {
+        "day": [
+          "本期 11/25",
+          "上期 11/11",
+          "−67.15%"
+        ],
+        "daily": [
+          "2,418.39",
+          "7,362.18",
+          "803.33",
+          "2,616.42",
+          "11",
+          "29",
+          "219.85",
+          "253.87"
+        ],
+        "ids": [
+          "SF02107",
+          "SF02106",
+          "SF02105",
+          "SF02104",
+          "SF02103",
+          "SF02102",
+          "SF02101",
+          "SF02100",
+          "SF02099",
+          "SF02098",
+          "SF02097"
+        ],
+        "driver": [
+          "华南 · 折叠桌",
+          "−878.57 元"
+        ],
+        "afterDriver": [
+          [
+            "2026-11-16",
+            "华南",
+            "折叠桌"
+          ],
+          "7,550.53",
+          "上期 11,362.90"
+        ]
+      },
+      "downloads": [
+        {
+          "view": "start",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "d9abb0d6313e787c1cc2ea41e988a3340c976e50804d4797b8a29f2c1054183c"
+        },
+        {
+          "view": "download",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "d9abb0d6313e787c1cc2ea41e988a3340c976e50804d4797b8a29f2c1054183c"
+        },
+        {
+          "view": "mobile",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "d9abb0d6313e787c1cc2ea41e988a3340c976e50804d4797b8a29f2c1054183c"
+        }
+      ]
+    },
+    "single": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "103,185.51",
+            "36,203.39",
+            "207.62",
+            "+6.80%"
+          ],
+          "prior": [
+            "上期 96,618.52",
+            "上期 33,967.84",
+            "上期 210.04"
+          ],
+          "orders": [
+            497,
+            460
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/21",
+          "productGroups": 6,
+          "areaGroups": 4
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "3,474.86",
+            "1,176.20",
+            "315.90",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            11,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "−100.00%"
+          ],
+          "prior": [
+            "上期 5,579.66",
+            "上期 1,874.58",
+            "上期 278.98"
+          ],
+          "orders": [
+            0,
+            20
+          ],
+          "alertCount": 12,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "5,718.10",
+            "2,084.49",
+            "129.96",
+            "+10.25%"
+          ],
+          "prior": [
+            "上期 5,186.41",
+            "上期 1,884.89",
+            "上期 140.17"
+          ],
+          "orders": [
+            44,
+            37
+          ],
+          "alertCount": 10,
+          "dayPairs": 14,
+          "firstDay": "本期 10/05",
+          "productGroups": 2,
+          "areaGroups": 1
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "5,903.81",
+            "1,874.16",
+            "196.79",
+            "−8.23%"
+          ],
+          "prior": [
+            "上期 6,432.92",
+            "上期 2,079.73",
+            "上期 214.43"
+          ],
+          "orders": [
+            30,
+            30
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/06",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "7,546.97",
+            "2,522.30",
+            "251.57",
+            "+3.68%"
+          ],
+          "prior": [
+            "上期 7,278.98",
+            "上期 2,412.80",
+            "上期 259.96"
+          ],
+          "orders": [
+            30,
+            28
+          ],
+          "alertCount": 9,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "45,110.75",
+            "15,857.16",
+            "205.99",
+            "+25.93%"
+          ],
+          "prior": [
+            "上期 35,823.11",
+            "上期 12,628.06",
+            "上期 208.27"
+          ],
+          "orders": [
+            219,
+            172
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 6,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "43,804.52",
+            "14,596.64",
+            "268.74",
+            "+30.09%"
+          ],
+          "prior": [
+            "上期 33,672.14",
+            "上期 11,289.62",
+            "上期 267.24"
+          ],
+          "orders": [
+            163,
+            126
+          ],
+          "alertCount": 6,
+          "dayPairs": 14,
+          "firstDay": "本期 10/19",
+          "productGroups": 2,
+          "areaGroups": 4
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "6,671.89",
+            "2,273.97",
+            "351.15",
+            "+53.38%"
+          ],
+          "prior": [
+            "上期 4,349.80",
+            "上期 1,484.95",
+            "上期 334.60"
+          ],
+          "orders": [
+            19,
+            13
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        }
+      ],
+      "navigation": [
+        [
+          "ArrowRight",
+          "本期 11/22"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/21"
+        ],
+        [
+          "Home",
+          "本期 11/16"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/16"
+        ],
+        [
+          "End",
+          "本期 11/29"
+        ],
+        [
+          "ArrowRight",
+          "本期 11/29"
+        ],
+        [
+          "#prevDay",
+          "本期 11/28"
+        ],
+        [
+          "#nextDay",
+          "本期 11/29"
+        ]
+      ],
+      "changedRow": [
+        "SF02097",
+        "11/25",
+        "华南",
+        "双耳锅",
+        "1",
+        "216.21",
+        "149.35",
+        "66.86"
+      ],
+      "detail": {
+        "day": [
+          "本期 11/25",
+          "上期 11/11",
+          "−67.14%"
+        ],
+        "daily": [
+          "2,419.39",
+          "7,362.18",
+          "804.33",
+          "2,616.42",
+          "11",
+          "29",
+          "219.94",
+          "253.87"
+        ],
+        "ids": [
+          "SF02107",
+          "SF02106",
+          "SF02105",
+          "SF02104",
+          "SF02103",
+          "SF02102",
+          "SF02101",
+          "SF02100",
+          "SF02099",
+          "SF02098",
+          "SF02097"
+        ],
+        "driver": [
+          "华南 · 折叠桌",
+          "−878.57 元"
+        ],
+        "afterDriver": [
+          [
+            "2026-11-16",
+            "华南",
+            "折叠桌"
+          ],
+          "7,550.53",
+          "上期 11,362.90"
+        ]
+      },
+      "downloads": [
+        {
+          "view": "start",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "7d2c09f232652464007cc3aa03c7262905c057d84255b20dc639d4c0e2b6bf02"
+        },
+        {
+          "view": "download",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "7d2c09f232652464007cc3aa03c7262905c057d84255b20dc639d4c0e2b6bf02"
+        }
+      ]
+    },
+    "pair": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "103,186.51",
+            "36,204.39",
+            "207.62",
+            "+6.80%"
+          ],
+          "prior": [
+            "上期 96,618.52",
+            "上期 33,967.84",
+            "上期 210.04"
+          ],
+          "orders": [
+            497,
+            460
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/21",
+          "productGroups": 6,
+          "areaGroups": 4
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "3,474.86",
+            "1,176.20",
+            "315.90",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            11,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "−100.00%"
+          ],
+          "prior": [
+            "上期 5,579.66",
+            "上期 1,874.58",
+            "上期 278.98"
+          ],
+          "orders": [
+            0,
+            20
+          ],
+          "alertCount": 12,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "5,718.10",
+            "2,084.49",
+            "129.96",
+            "+10.25%"
+          ],
+          "prior": [
+            "上期 5,186.41",
+            "上期 1,884.89",
+            "上期 140.17"
+          ],
+          "orders": [
+            44,
+            37
+          ],
+          "alertCount": 10,
+          "dayPairs": 14,
+          "firstDay": "本期 10/05",
+          "productGroups": 2,
+          "areaGroups": 1
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "5,903.81",
+            "1,874.16",
+            "196.79",
+            "−8.23%"
+          ],
+          "prior": [
+            "上期 6,432.92",
+            "上期 2,079.73",
+            "上期 214.43"
+          ],
+          "orders": [
+            30,
+            30
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/06",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "7,547.97",
+            "2,523.30",
+            "251.60",
+            "+3.70%"
+          ],
+          "prior": [
+            "上期 7,278.98",
+            "上期 2,412.80",
+            "上期 259.96"
+          ],
+          "orders": [
+            30,
+            28
+          ],
+          "alertCount": 9,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "45,110.75",
+            "15,857.16",
+            "205.99",
+            "+25.93%"
+          ],
+          "prior": [
+            "上期 35,823.11",
+            "上期 12,628.06",
+            "上期 208.27"
+          ],
+          "orders": [
+            219,
+            172
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 6,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "43,804.52",
+            "14,596.64",
+            "268.74",
+            "+30.09%"
+          ],
+          "prior": [
+            "上期 33,672.14",
+            "上期 11,289.62",
+            "上期 267.24"
+          ],
+          "orders": [
+            163,
+            126
+          ],
+          "alertCount": 6,
+          "dayPairs": 14,
+          "firstDay": "本期 10/19",
+          "productGroups": 2,
+          "areaGroups": 4
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "6,671.89",
+            "2,273.97",
+            "351.15",
+            "+53.38%"
+          ],
+          "prior": [
+            "上期 4,349.80",
+            "上期 1,484.95",
+            "上期 334.60"
+          ],
+          "orders": [
+            19,
+            13
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        }
+      ],
+      "navigation": [
+        [
+          "ArrowRight",
+          "本期 11/22"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/21"
+        ],
+        [
+          "Home",
+          "本期 11/16"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/16"
+        ],
+        [
+          "End",
+          "本期 11/29"
+        ],
+        [
+          "ArrowRight",
+          "本期 11/29"
+        ],
+        [
+          "#prevDay",
+          "本期 11/28"
+        ],
+        [
+          "#nextDay",
+          "本期 11/29"
+        ]
+      ],
+      "changedRow": [
+        "SF02101",
+        "11/25",
+        "华南",
+        "双耳锅",
+        "2",
+        "446.74",
+        "298.06",
+        "148.68"
+      ],
+      "detail": {
+        "day": [
+          "本期 11/25",
+          "上期 11/11",
+          "−67.12%"
+        ],
+        "daily": [
+          "2,420.39",
+          "7,362.18",
+          "805.33",
+          "2,616.42",
+          "11",
+          "29",
+          "220.04",
+          "253.87"
+        ],
+        "ids": [
+          "SF02107",
+          "SF02106",
+          "SF02105",
+          "SF02104",
+          "SF02103",
+          "SF02102",
+          "SF02101",
+          "SF02100",
+          "SF02099",
+          "SF02098",
+          "SF02097"
+        ],
+        "driver": [
+          "华南 · 折叠桌",
+          "−878.57 元"
+        ],
+        "afterDriver": [
+          [
+            "2026-11-16",
+            "华南",
+            "折叠桌"
+          ],
+          "7,550.53",
+          "上期 11,362.90"
+        ]
+      },
+      "downloads": [
+        {
+          "view": "start",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "1068986d0a2470ab9f85ff3268d76760a204056f5c398817fa400b6e0be0c63a"
+        },
+        {
+          "view": "download",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "1068986d0a2470ab9f85ff3268d76760a204056f5c398817fa400b6e0be0c63a"
+        }
+      ]
+    },
+    "holdout": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "103,186.51",
+            "36,204.39",
+            "207.62",
+            "+6.80%"
+          ],
+          "prior": [
+            "上期 96,618.52",
+            "上期 33,967.84",
+            "上期 210.04"
+          ],
+          "orders": [
+            497,
+            460
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/21",
+          "productGroups": 6,
+          "areaGroups": 4
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "3,474.86",
+            "1,176.20",
+            "315.90",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            11,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "−100.00%"
+          ],
+          "prior": [
+            "上期 5,579.66",
+            "上期 1,874.58",
+            "上期 278.98"
+          ],
+          "orders": [
+            0,
+            20
+          ],
+          "alertCount": 12,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "5,718.10",
+            "2,084.49",
+            "129.96",
+            "+10.25%"
+          ],
+          "prior": [
+            "上期 5,186.41",
+            "上期 1,884.89",
+            "上期 140.17"
+          ],
+          "orders": [
+            44,
+            37
+          ],
+          "alertCount": 10,
+          "dayPairs": 14,
+          "firstDay": "本期 10/05",
+          "productGroups": 2,
+          "areaGroups": 1
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "5,903.81",
+            "1,874.16",
+            "196.79",
+            "−8.23%"
+          ],
+          "prior": [
+            "上期 6,432.92",
+            "上期 2,079.73",
+            "上期 214.43"
+          ],
+          "orders": [
+            30,
+            30
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/06",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "7,545.97",
+            "2,521.30",
+            "251.53",
+            "+3.67%"
+          ],
+          "prior": [
+            "上期 7,278.98",
+            "上期 2,412.80",
+            "上期 259.96"
+          ],
+          "orders": [
+            30,
+            28
+          ],
+          "alertCount": 9,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "45,110.75",
+            "15,857.16",
+            "205.99",
+            "+25.93%"
+          ],
+          "prior": [
+            "上期 35,823.11",
+            "上期 12,628.06",
+            "上期 208.27"
+          ],
+          "orders": [
+            219,
+            172
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 6,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "43,804.52",
+            "14,596.64",
+            "268.74",
+            "+30.09%"
+          ],
+          "prior": [
+            "上期 33,672.14",
+            "上期 11,289.62",
+            "上期 267.24"
+          ],
+          "orders": [
+            163,
+            126
+          ],
+          "alertCount": 6,
+          "dayPairs": 14,
+          "firstDay": "本期 10/19",
+          "productGroups": 2,
+          "areaGroups": 4
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "6,673.89",
+            "2,275.97",
+            "351.26",
+            "+53.43%"
+          ],
+          "prior": [
+            "上期 4,349.80",
+            "上期 1,484.95",
+            "上期 334.60"
+          ],
+          "orders": [
+            19,
+            13
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        }
+      ],
+      "navigation": [
+        [
+          "ArrowRight",
+          "本期 11/22"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/21"
+        ],
+        [
+          "Home",
+          "本期 11/16"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/16"
+        ],
+        [
+          "End",
+          "本期 11/29"
+        ],
+        [
+          "ArrowRight",
+          "本期 11/29"
+        ],
+        [
+          "#prevDay",
+          "本期 11/28"
+        ],
+        [
+          "#nextDay",
+          "本期 11/29"
+        ]
+      ],
+      "changedRow": [
+        "SF01902",
+        "11/20",
+        "华北",
+        "折叠桌",
+        "2",
+        "586.76",
+        "384.32",
+        "202.44"
+      ],
+      "detail": {
+        "day": [
+          "本期 11/25",
+          "上期 11/11",
+          "−67.15%"
+        ],
+        "daily": [
+          "2,418.39",
+          "7,362.18",
+          "803.33",
+          "2,616.42",
+          "11",
+          "29",
+          "219.85",
+          "253.87"
+        ],
+        "ids": [
+          "SF02107",
+          "SF02106",
+          "SF02105",
+          "SF02104",
+          "SF02103",
+          "SF02102",
+          "SF02101",
+          "SF02100",
+          "SF02099",
+          "SF02098",
+          "SF02097"
+        ],
+        "driver": [
+          "华南 · 折叠桌",
+          "−878.57 元"
+        ],
+        "afterDriver": [
+          [
+            "2026-11-16",
+            "华南",
+            "折叠桌"
+          ],
+          "7,550.53",
+          "上期 11,362.90"
+        ]
+      },
+      "downloads": [
+        {
+          "view": "start",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "2345654e8d0e28ce5af0db9b46e650f17d9854cfbb4e9adf29bb07a7afb20809"
+        },
+        {
+          "view": "download",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "2345654e8d0e28ce5af0db9b46e650f17d9854cfbb4e9adf29bb07a7afb20809"
+        }
+      ]
+    },
+    "extra": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "103,186.51",
+            "36,204.39",
+            "207.62",
+            "+6.80%"
+          ],
+          "prior": [
+            "上期 96,618.52",
+            "上期 33,967.84",
+            "上期 210.04"
+          ],
+          "orders": [
+            497,
+            460
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/21",
+          "productGroups": 6,
+          "areaGroups": 4
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "3,474.86",
+            "1,176.20",
+            "315.90",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            11,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "−100.00%"
+          ],
+          "prior": [
+            "上期 5,579.66",
+            "上期 1,874.58",
+            "上期 278.98"
+          ],
+          "orders": [
+            0,
+            20
+          ],
+          "alertCount": 12,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "5,718.10",
+            "2,084.49",
+            "129.96",
+            "+10.25%"
+          ],
+          "prior": [
+            "上期 5,186.41",
+            "上期 1,884.89",
+            "上期 140.17"
+          ],
+          "orders": [
+            44,
+            37
+          ],
+          "alertCount": 10,
+          "dayPairs": 14,
+          "firstDay": "本期 10/05",
+          "productGroups": 2,
+          "areaGroups": 1
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "5,903.81",
+            "1,874.16",
+            "196.79",
+            "−8.23%"
+          ],
+          "prior": [
+            "上期 6,432.92",
+            "上期 2,079.73",
+            "上期 214.43"
+          ],
+          "orders": [
+            30,
+            30
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/06",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "7,545.97",
+            "2,521.30",
+            "251.53",
+            "+3.67%"
+          ],
+          "prior": [
+            "上期 7,278.98",
+            "上期 2,412.80",
+            "上期 259.96"
+          ],
+          "orders": [
+            30,
+            28
+          ],
+          "alertCount": 9,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "45,112.75",
+            "15,859.16",
+            "205.99",
+            "+25.93%"
+          ],
+          "prior": [
+            "上期 35,823.11",
+            "上期 12,628.06",
+            "上期 208.27"
+          ],
+          "orders": [
+            219,
+            172
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 6,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "43,804.52",
+            "14,596.64",
+            "268.74",
+            "+30.09%"
+          ],
+          "prior": [
+            "上期 33,672.14",
+            "上期 11,289.62",
+            "上期 267.24"
+          ],
+          "orders": [
+            163,
+            126
+          ],
+          "alertCount": 6,
+          "dayPairs": 14,
+          "firstDay": "本期 10/19",
+          "productGroups": 2,
+          "areaGroups": 4
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "6,671.89",
+            "2,273.97",
+            "351.15",
+            "+53.38%"
+          ],
+          "prior": [
+            "上期 4,349.80",
+            "上期 1,484.95",
+            "上期 334.60"
+          ],
+          "orders": [
+            19,
+            13
+          ],
+          "alertCount": 7,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        }
+      ],
+      "navigation": [
+        [
+          "ArrowRight",
+          "本期 11/22"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/21"
+        ],
+        [
+          "Home",
+          "本期 11/16"
+        ],
+        [
+          "ArrowLeft",
+          "本期 11/16"
+        ],
+        [
+          "End",
+          "本期 11/29"
+        ],
+        [
+          "ArrowRight",
+          "本期 11/29"
+        ],
+        [
+          "#prevDay",
+          "本期 11/28"
+        ],
+        [
+          "#nextDay",
+          "本期 11/29"
+        ]
+      ],
+      "changedRow": [
+        "SF01777",
+        "11/16",
+        "华东",
+        "折叠桌",
+        "2",
+        "592.98",
+        "382.34",
+        "210.64"
+      ],
+      "detail": {
+        "day": [
+          "本期 11/25",
+          "上期 11/11",
+          "−67.15%"
+        ],
+        "daily": [
+          "2,418.39",
+          "7,362.18",
+          "803.33",
+          "2,616.42",
+          "11",
+          "29",
+          "219.85",
+          "253.87"
+        ],
+        "ids": [
+          "SF02107",
+          "SF02106",
+          "SF02105",
+          "SF02104",
+          "SF02103",
+          "SF02102",
+          "SF02101",
+          "SF02100",
+          "SF02099",
+          "SF02098",
+          "SF02097"
+        ],
+        "driver": [
+          "华南 · 折叠桌",
+          "−878.57 元"
+        ],
+        "afterDriver": [
+          [
+            "2026-11-16",
+            "华南",
+            "折叠桌"
+          ],
+          "7,550.53",
+          "上期 11,362.90"
+        ]
+      },
+      "downloads": [
+        {
+          "view": "start",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "7a39fd01ee457fb4720c9c309e89627c6a554ed657e92c41fadd2d98e8c70b04"
+        },
+        {
+          "view": "download",
+          "rows": 2268,
+          "columns": 8,
+          "compare": "一致：2268 笔，全部八列",
+          "sha256": "7a39fd01ee457fb4720c9c309e89627c6a554ed657e92c41fadd2d98e8c70b04"
+        }
+      ]
+    },
+    "threshold": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "699.99",
+            "381.99",
+            "175.00",
+            "+16.67%"
+          ],
+          "prior": [
+            "上期 600.00",
+            "上期 330.00",
+            "上期 200.00"
+          ],
+          "orders": [
+            4,
+            3
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 2,
+          "areaGroups": 2
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 10/18",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/15",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "699.99",
+            "429.99",
+            "233.33",
+            "+16.67%"
+          ],
+          "prior": [
+            "上期 600.00",
+            "上期 330.00",
+            "上期 200.00"
+          ],
+          "orders": [
+            3,
+            3
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 1,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/01",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        }
+      ],
+      "flags": [
+        {
+          "day": [
+            "本期 11/16",
+            "上期 11/02",
+            "+50.00%"
+          ],
+          "average": "300.00",
+          "marked": true
+        },
+        {
+          "day": [
+            "本期 11/17",
+            "上期 11/03",
+            "−50.00%"
+          ],
+          "average": "100.00",
+          "marked": true
+        },
+        {
+          "day": [
+            "本期 11/18",
+            "上期 11/04",
+            "+50.00%"
+          ],
+          "average": "299.99",
+          "marked": false
+        },
+        {
+          "day": [
+            "本期 11/19",
+            "上期 11/05",
+            "—"
+          ],
+          "average": "0.00",
+          "marked": false
+        },
+        {
+          "day": [
+            "本期 11/20",
+            "上期 11/06",
+            "—"
+          ],
+          "average": "—",
+          "marked": false
+        }
+      ],
+      "zero": [
+        "0.00",
+        "-48.00",
+        "0.00",
+        "—"
+      ],
+      "downloads": []
+    },
+    "buyer": {
+      "state": {
+        "width": 1365,
+        "height": 768,
+        "docWidth": 1365,
+        "firstScreenBottom": 698,
+        "offline": true,
+        "resources": 0,
+        "periods": [
+          "2026-11-16",
+          "2026-11-02",
+          "2026-10-19",
+          "2026-10-05"
+        ]
+      },
+      "cases": [
+        {
+          "key": "A",
+          "period": "2026-11-16",
+          "filters": [
+            "",
+            ""
+          ],
+          "current": [
+            "8.01",
+            "1.48",
+            "1.60",
+            "−95.81%"
+          ],
+          "prior": [
+            "上期 191.00",
+            "上期 189.00",
+            "上期 95.50"
+          ],
+          "orders": [
+            5,
+            2
+          ],
+          "alertCount": 2,
+          "dayPairs": 14,
+          "firstDay": "本期 11/16",
+          "productGroups": 4,
+          "areaGroups": 3
+        },
+        {
+          "key": "B",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "折叠桌"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "C",
+          "period": "2026-11-16",
+          "filters": [
+            "西南",
+            "头灯"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "D",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "E",
+          "period": "2026-10-05",
+          "filters": [
+            "华南",
+            "照明"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 10/18",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "F",
+          "period": "2026-11-02",
+          "filters": [
+            "华东",
+            "月亮椅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/15",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "G",
+          "period": "2026-11-16",
+          "filters": [
+            "华南",
+            "双耳锅"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "H",
+          "period": "2026-11-16",
+          "filters": [
+            "华东",
+            ""
+          ],
+          "current": [
+            "4.50",
+            "-0.37",
+            "1.50",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            3,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 3,
+          "areaGroups": 1
+        },
+        {
+          "key": "I",
+          "period": "2026-10-19",
+          "filters": [
+            "",
+            "家具"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/01",
+          "productGroups": 0,
+          "areaGroups": 0
+        },
+        {
+          "key": "J",
+          "period": "2026-11-16",
+          "filters": [
+            "华北",
+            "折叠桌"
+          ],
+          "current": [
+            "0.00",
+            "0.00",
+            "—",
+            "—"
+          ],
+          "prior": [
+            "上期 0.00",
+            "上期 0.00",
+            "上期 —"
+          ],
+          "orders": [
+            0,
+            0
+          ],
+          "alertCount": 0,
+          "dayPairs": 14,
+          "firstDay": "本期 11/29",
+          "productGroups": 0,
+          "areaGroups": 0
+        }
+      ],
+      "nov16": {
+        "ids": [
+          "SF99003",
+          "SF99002",
+          "SF99001"
+        ],
+        "sales": "3.01",
+        "profit": "-0.52",
+        "average": "1.00"
+      },
+      "tie": [
+        "西南 · 手冲壶",
+        "+2.50 元"
+      ],
+      "priorOnly": {
+        "driver": [
+          "华南 · 头灯",
+          "−190.00 元"
+        ],
+        "date": [
+          "本期 11/25",
+          "上期 11/11",
+          "−100.00%"
+        ],
+        "filters": [
+          "2026-11-16",
+          "华南",
+          "头灯"
+        ],
+        "daily": [
+          "0.00",
+          "190.00",
+          "0.00",
+          "189.00",
+          "0",
+          "1",
+          "—",
+          "190.00"
+        ],
+        "page": "0 / 0"
+      },
+      "downloads": [
+        {
+          "view": "download",
+          "rows": 7,
+          "columns": 8,
+          "compare": "一致：7 笔，全部八列",
+          "sha256": "1405f21330b3c894f2eba195f48531fae94d63325cba88cee3379dab0bb7597e"
+        }
+      ]
+    }
+  },
+  "mobileLayoutAndPage2": {
+    "checked": {
+      "A": 390,
+      "B": 390,
+      "C": 390,
+      "D": 390,
+      "E": 390,
+      "F": 390,
+      "G": 390,
+      "H": 390,
+      "I": 390,
+      "J": 390
+    },
+    "focus": [
+      "plot",
+      true,
+      "3px"
+    ],
+    "day2": [
+      "2 / 2",
+      5
+    ],
+    "ids": [
+      "SF02101",
+      "SF02100",
+      "SF02099",
+      "SF02098",
+      "SF02097"
+    ],
+    "online": false
+  },
+  "dateHits": {
+    "desktop": {
+      "width": 1365,
+      "edges": [
+        [
+          "11/16",
+          "11/16",
+          "11/16"
+        ],
+        [
+          "11/17",
+          "11/17",
+          "11/17"
+        ],
+        [
+          "11/18",
+          "11/18",
+          "11/18"
+        ],
+        [
+          "11/19",
+          "11/19",
+          "11/19"
+        ],
+        [
+          "11/20",
+          "11/20",
+          "11/20"
+        ],
+        [
+          "11/21",
+          "11/21",
+          "11/21"
+        ],
+        [
+          "11/22",
+          "11/22",
+          "11/22"
+        ],
+        [
+          "11/23",
+          "11/23",
+          "11/23"
+        ],
+        [
+          "11/24",
+          "11/24",
+          "11/24"
+        ],
+        [
+          "11/25",
+          "11/25",
+          "11/25"
+        ],
+        [
+          "11/26",
+          "11/26",
+          "11/26"
+        ],
+        [
+          "11/27",
+          "11/27",
+          "11/27"
+        ],
+        [
+          "11/28",
+          "11/28",
+          "11/28"
+        ],
+        [
+          "11/29",
+          "11/29",
+          "11/29"
+        ]
+      ],
+      "days": [
+        "11/16",
+        "11/17",
+        "11/18",
+        "11/19",
+        "11/20",
+        "11/21",
+        "11/22",
+        "11/23",
+        "11/24",
+        "11/25",
+        "11/26",
+        "11/27",
+        "11/28",
+        "11/29"
+      ]
+    },
+    "mobile": {
+      "width": 390,
+      "edges": [
+        [
+          "11/16",
+          "11/16",
+          "11/16"
+        ],
+        [
+          "11/19",
+          "11/19",
+          "11/19"
+        ],
+        [
+          "11/22",
+          "11/22",
+          "11/22"
+        ],
+        [
+          "11/25",
+          "11/25",
+          "11/25"
+        ],
+        [
+          "11/29",
+          "11/29",
+          "11/29"
+        ]
+      ],
+      "days": [
+        "11/16",
+        "11/17",
+        "11/18",
+        "11/19",
+        "11/20",
+        "11/21",
+        "11/22",
+        "11/23",
+        "11/24",
+        "11/25",
+        "11/26",
+        "11/27",
+        "11/28",
+        "11/29"
+      ]
+    }
+  },
+  "grid": {
+    "source": "base",
+    "engine": "SQLite 3.53.1",
+    "columns": [
+      "本期首日",
+      "区域（空为全部）",
+      "品类或单品（空为全部）",
+      "两期：[本期、上期] 各为[笔数、销售额分、毛利分]",
+      "异常日索引（0 起算）",
+      "页面宽度 CSS px"
+    ],
+    "rows": [
+      [
+        "2026-10-05",
+        "",
+        "",
+        [
+          [
+            439,
+            8910292,
+            3152401
+          ],
+          [
+            406,
+            8759416,
+            3070227
+          ]
+        ],
+        [],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "家具",
+        [
+          [
+            126,
+            3367214,
+            1128962
+          ],
+          [
+            142,
+            3853932,
+            1291653
+          ]
+        ],
+        [
+          2,
+          4
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "折叠桌",
+        [
+          [
+            59,
+            2064806,
+            708301
+          ],
+          [
+            72,
+            2553687,
+            873027
+          ]
+        ],
+        [
+          2,
+          4,
+          5,
+          8,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "月亮椅",
+        [
+          [
+            67,
+            1302408,
+            420661
+          ],
+          [
+            70,
+            1300245,
+            418626
+          ]
+        ],
+        [
+          2,
+          3,
+          6,
+          7,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "照明",
+        [
+          [
+            155,
+            2004776,
+            738447
+          ],
+          [
+            129,
+            1698065,
+            619998
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "营地灯",
+        [
+          [
+            85,
+            1343499,
+            487064
+          ],
+          [
+            67,
+            1093900,
+            387662
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "头灯",
+        [
+          [
+            70,
+            661277,
+            251383
+          ],
+          [
+            62,
+            604165,
+            232336
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "炊具",
+        [
+          [
+            158,
+            3538302,
+            1284992
+          ],
+          [
+            135,
+            3207419,
+            1158576
+          ]
+        ],
+        [
+          3,
+          4,
+          7,
+          9,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "手冲壶",
+        [
+          [
+            84,
+            1622619,
+            657303
+          ],
+          [
+            68,
+            1360457,
+            552333
+          ]
+        ],
+        [
+          2,
+          4,
+          7,
+          10,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "",
+        "双耳锅",
+        [
+          [
+            74,
+            1915683,
+            627689
+          ],
+          [
+            67,
+            1846962,
+            606243
+          ]
+        ],
+        [
+          0,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "",
+        [
+          [
+            162,
+            3313355,
+            1185364
+          ],
+          [
+            161,
+            3434226,
+            1215449
+          ]
+        ],
+        [
+          2,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "家具",
+        [
+          [
+            40,
+            1076453,
+            363196
+          ],
+          [
+            56,
+            1507869,
+            505545
+          ]
+        ],
+        [
+          2,
+          4,
+          6,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "折叠桌",
+        [
+          [
+            19,
+            640802,
+            220581
+          ],
+          [
+            31,
+            1041348,
+            354173
+          ]
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          6,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "月亮椅",
+        [
+          [
+            21,
+            435651,
+            142615
+          ],
+          [
+            25,
+            466521,
+            151372
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "照明",
+        [
+          [
+            63,
+            854436,
+            316505
+          ],
+          [
+            51,
+            653416,
+            240436
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "营地灯",
+        [
+          [
+            38,
+            619368,
+            224708
+          ],
+          [
+            27,
+            430348,
+            153183
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "头灯",
+        [
+          [
+            25,
+            235068,
+            91797
+          ],
+          [
+            24,
+            223068,
+            87253
+          ]
+        ],
+        [
+          1,
+          3,
+          5,
+          6,
+          8,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "炊具",
+        [
+          [
+            59,
+            1382466,
+            505663
+          ],
+          [
+            54,
+            1272941,
+            469468
+          ]
+        ],
+        [
+          1,
+          2,
+          7,
+          9,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "手冲壶",
+        [
+          [
+            32,
+            677651,
+            274534
+          ],
+          [
+            31,
+            634410,
+            258580
+          ]
+        ],
+        [
+          2,
+          4,
+          7,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华东",
+        "双耳锅",
+        [
+          [
+            27,
+            704815,
+            231129
+          ],
+          [
+            23,
+            638531,
+            210888
+          ]
+        ],
+        [
+          0,
+          1,
+          5,
+          9,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "",
+        [
+          [
+            126,
+            2447560,
+            865458
+          ],
+          [
+            114,
+            2525152,
+            881011
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "家具",
+        [
+          [
+            42,
+            1050762,
+            350243
+          ],
+          [
+            39,
+            1036291,
+            348496
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          6,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "折叠桌",
+        [
+          [
+            16,
+            554685,
+            191818
+          ],
+          [
+            20,
+            697468,
+            238701
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          8,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "月亮椅",
+        [
+          [
+            26,
+            496077,
+            158425
+          ],
+          [
+            19,
+            338823,
+            109795
+          ]
+        ],
+        [
+          1,
+          2,
+          6,
+          7,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "照明",
+        [
+          [
+            44,
+            571810,
+            208449
+          ],
+          [
+            37,
+            518641,
+            188489
+          ]
+        ],
+        [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "营地灯",
+        [
+          [
+            23,
+            356400,
+            129087
+          ],
+          [
+            20,
+            340967,
+            122036
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "头灯",
+        [
+          [
+            21,
+            215410,
+            79362
+          ],
+          [
+            17,
+            177674,
+            66453
+          ]
+        ],
+        [
+          4,
+          6,
+          7,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "炊具",
+        [
+          [
+            40,
+            824988,
+            306766
+          ],
+          [
+            38,
+            970220,
+            344026
+          ]
+        ],
+        [
+          3,
+          4,
+          7,
+          9,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "手冲壶",
+        [
+          [
+            25,
+            471878,
+            190127
+          ],
+          [
+            17,
+            332681,
+            135000
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华南",
+        "双耳锅",
+        [
+          [
+            15,
+            353110,
+            116639
+          ],
+          [
+            21,
+            637539,
+            209026
+          ]
+        ],
+        [
+          1,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "",
+        [
+          [
+            97,
+            1980558,
+            703171
+          ],
+          [
+            82,
+            1716819,
+            591217
+          ]
+        ],
+        [
+          1,
+          3,
+          6
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "家具",
+        [
+          [
+            25,
+            676236,
+            229116
+          ],
+          [
+            31,
+            844298,
+            279795
+          ]
+        ],
+        [
+          0,
+          1,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "折叠桌",
+        [
+          [
+            13,
+            464569,
+            159437
+          ],
+          [
+            13,
+            493141,
+            168656
+          ]
+        ],
+        [
+          1,
+          2,
+          4,
+          8,
+          9,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "月亮椅",
+        [
+          [
+            12,
+            211667,
+            69679
+          ],
+          [
+            18,
+            351157,
+            111139
+          ]
+        ],
+        [
+          0,
+          4,
+          9,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "照明",
+        [
+          [
+            31,
+            396710,
+            145816
+          ],
+          [
+            25,
+            313112,
+            116529
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "营地灯",
+        [
+          [
+            17,
+            273777,
+            98137
+          ],
+          [
+            11,
+            180313,
+            63222
+          ]
+        ],
+        [
+          2,
+          3,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "头灯",
+        [
+          [
+            14,
+            122933,
+            47679
+          ],
+          [
+            14,
+            132799,
+            53307
+          ]
+        ],
+        [
+          4,
+          5,
+          9,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "炊具",
+        [
+          [
+            41,
+            907612,
+            328239
+          ],
+          [
+            26,
+            559409,
+            194893
+          ]
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "手冲壶",
+        [
+          [
+            21,
+            378466,
+            154690
+          ],
+          [
+            10,
+            186857,
+            73941
+          ]
+        ],
+        [
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "华北",
+        "双耳锅",
+        [
+          [
+            20,
+            529146,
+            173549
+          ],
+          [
+            16,
+            372552,
+            120952
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "",
+        [
+          [
+            54,
+            1168819,
+            398408
+          ],
+          [
+            49,
+            1083219,
+            382550
+          ]
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "家具",
+        [
+          [
+            19,
+            563763,
+            186407
+          ],
+          [
+            16,
+            465474,
+            157817
+          ]
+        ],
+        [
+          1,
+          4,
+          6,
+          7,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "折叠桌",
+        [
+          [
+            11,
+            404750,
+            136465
+          ],
+          [
+            8,
+            321730,
+            111497
+          ]
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "月亮椅",
+        [
+          [
+            8,
+            159013,
+            49942
+          ],
+          [
+            8,
+            143744,
+            46320
+          ]
+        ],
+        [
+          8,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "照明",
+        [
+          [
+            17,
+            181820,
+            67677
+          ],
+          [
+            16,
+            212896,
+            74544
+          ]
+        ],
+        [
+          2,
+          5,
+          6,
+          7,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "营地灯",
+        [
+          [
+            7,
+            93954,
+            35132
+          ],
+          [
+            9,
+            142272,
+            49221
+          ]
+        ],
+        [
+          2,
+          6,
+          7
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "头灯",
+        [
+          [
+            10,
+            87866,
+            32545
+          ],
+          [
+            7,
+            70624,
+            25323
+          ]
+        ],
+        [
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "炊具",
+        [
+          [
+            18,
+            423236,
+            144324
+          ],
+          [
+            17,
+            404849,
+            150189
+          ]
+        ],
+        [
+          3,
+          5,
+          6,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "手冲壶",
+        [
+          [
+            6,
+            94624,
+            37952
+          ],
+          [
+            10,
+            206509,
+            84812
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          8,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-05",
+        "西南",
+        "双耳锅",
+        [
+          [
+            12,
+            328612,
+            106372
+          ],
+          [
+            7,
+            198340,
+            65377
+          ]
+        ],
+        [
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "",
+        [
+          [
+            466,
+            9731772,
+            3398053
+          ],
+          [
+            439,
+            8910292,
+            3152401
+          ]
+        ],
+        [
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "家具",
+        [
+          [
+            163,
+            4380452,
+            1459664
+          ],
+          [
+            126,
+            3367214,
+            1128962
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "折叠桌",
+        [
+          [
+            69,
+            2470888,
+            847289
+          ],
+          [
+            59,
+            2064806,
+            708301
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "月亮椅",
+        [
+          [
+            94,
+            1909564,
+            612375
+          ],
+          [
+            67,
+            1302408,
+            420661
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          6,
+          7,
+          9,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "照明",
+        [
+          [
+            146,
+            1815976,
+            665984
+          ],
+          [
+            155,
+            2004776,
+            738447
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          8
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "营地灯",
+        [
+          [
+            67,
+            1074008,
+            377970
+          ],
+          [
+            85,
+            1343499,
+            487064
+          ]
+        ],
+        [
+          0,
+          2,
+          5,
+          6,
+          8,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "头灯",
+        [
+          [
+            79,
+            741968,
+            288014
+          ],
+          [
+            70,
+            661277,
+            251383
+          ]
+        ],
+        [
+          3,
+          7,
+          8,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "炊具",
+        [
+          [
+            157,
+            3535344,
+            1272405
+          ],
+          [
+            158,
+            3538302,
+            1284992
+          ]
+        ],
+        [
+          1,
+          7,
+          8
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "手冲壶",
+        [
+          [
+            75,
+            1429789,
+            572892
+          ],
+          [
+            84,
+            1622619,
+            657303
+          ]
+        ],
+        [
+          1,
+          2,
+          6,
+          8,
+          9,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "",
+        "双耳锅",
+        [
+          [
+            82,
+            2105555,
+            699513
+          ],
+          [
+            74,
+            1915683,
+            627689
+          ]
+        ],
+        [
+          0,
+          1,
+          6,
+          7,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "",
+        [
+          [
+            177,
+            3675550,
+            1296243
+          ],
+          [
+            162,
+            3313355,
+            1185364
+          ]
+        ],
+        [
+          2,
+          7,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "家具",
+        [
+          [
+            51,
+            1430753,
+            480349
+          ],
+          [
+            40,
+            1076453,
+            363196
+          ]
+        ],
+        [
+          1,
+          2,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "折叠桌",
+        [
+          [
+            21,
+            787461,
+            272376
+          ],
+          [
+            19,
+            640802,
+            220581
+          ]
+        ],
+        [
+          3,
+          5,
+          6,
+          8,
+          9,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "月亮椅",
+        [
+          [
+            30,
+            643292,
+            207973
+          ],
+          [
+            21,
+            435651,
+            142615
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          10,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "照明",
+        [
+          [
+            58,
+            658504,
+            242964
+          ],
+          [
+            63,
+            854436,
+            316505
+          ]
+        ],
+        [
+          0,
+          3,
+          4,
+          9,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "营地灯",
+        [
+          [
+            21,
+            310079,
+            109379
+          ],
+          [
+            38,
+            619368,
+            224708
+          ]
+        ],
+        [
+          2,
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "头灯",
+        [
+          [
+            37,
+            348425,
+            133585
+          ],
+          [
+            25,
+            235068,
+            91797
+          ]
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "炊具",
+        [
+          [
+            68,
+            1586293,
+            572930
+          ],
+          [
+            59,
+            1382466,
+            505663
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "手冲壶",
+        [
+          [
+            32,
+            632184,
+            256241
+          ],
+          [
+            32,
+            677651,
+            274534
+          ]
+        ],
+        [
+          1,
+          5,
+          8,
+          9,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华东",
+        "双耳锅",
+        [
+          [
+            36,
+            954109,
+            316689
+          ],
+          [
+            27,
+            704815,
+            231129
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "",
+        [
+          [
+            169,
+            3656900,
+            1264372
+          ],
+          [
+            126,
+            2447560,
+            865458
+          ]
+        ],
+        [
+          0,
+          4,
+          5,
+          6,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "家具",
+        [
+          [
+            66,
+            1797390,
+            591701
+          ],
+          [
+            42,
+            1050762,
+            350243
+          ]
+        ],
+        [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "折叠桌",
+        [
+          [
+            27,
+            985146,
+            335236
+          ],
+          [
+            16,
+            554685,
+            191818
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "月亮椅",
+        [
+          [
+            39,
+            812244,
+            256465
+          ],
+          [
+            26,
+            496077,
+            158425
+          ]
+        ],
+        [
+          3,
+          4,
+          6,
+          7,
+          9,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "照明",
+        [
+          [
+            50,
+            685792,
+            250085
+          ],
+          [
+            44,
+            571810,
+            208449
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          8,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "营地灯",
+        [
+          [
+            27,
+            463108,
+            161910
+          ],
+          [
+            23,
+            356400,
+            129087
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          6,
+          8,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "头灯",
+        [
+          [
+            23,
+            222684,
+            88175
+          ],
+          [
+            21,
+            215410,
+            79362
+          ]
+        ],
+        [
+          2,
+          3,
+          6,
+          8,
+          10,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "炊具",
+        [
+          [
+            53,
+            1173718,
+            422586
+          ],
+          [
+            40,
+            824988,
+            306766
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "手冲壶",
+        [
+          [
+            23,
+            441785,
+            178347
+          ],
+          [
+            25,
+            471878,
+            190127
+          ]
+        ],
+        [
+          1,
+          2,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华南",
+        "双耳锅",
+        [
+          [
+            30,
+            731933,
+            244239
+          ],
+          [
+            15,
+            353110,
+            116639
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "",
+        [
+          [
+            76,
+            1440601,
+            505968
+          ],
+          [
+            97,
+            1980558,
+            703171
+          ]
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "家具",
+        [
+          [
+            27,
+            615154,
+            205935
+          ],
+          [
+            25,
+            676236,
+            229116
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "折叠桌",
+        [
+          [
+            9,
+            288737,
+            97773
+          ],
+          [
+            13,
+            464569,
+            159437
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "月亮椅",
+        [
+          [
+            18,
+            326417,
+            108162
+          ],
+          [
+            12,
+            211667,
+            69679
+          ]
+        ],
+        [
+          5,
+          7,
+          8,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "照明",
+        [
+          [
+            25,
+            283414,
+            106296
+          ],
+          [
+            31,
+            396710,
+            145816
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "营地灯",
+        [
+          [
+            10,
+            145080,
+            52686
+          ],
+          [
+            17,
+            273777,
+            98137
+          ]
+        ],
+        [
+          0,
+          5,
+          6,
+          8,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "头灯",
+        [
+          [
+            15,
+            138334,
+            53610
+          ],
+          [
+            14,
+            122933,
+            47679
+          ]
+        ],
+        [
+          4,
+          6,
+          7,
+          9,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "炊具",
+        [
+          [
+            24,
+            542033,
+            193737
+          ],
+          [
+            41,
+            907612,
+            328239
+          ]
+        ],
+        [
+          2,
+          3,
+          7,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "手冲壶",
+        [
+          [
+            13,
+            232007,
+            90496
+          ],
+          [
+            21,
+            378466,
+            154690
+          ]
+        ],
+        [
+          2,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "华北",
+        "双耳锅",
+        [
+          [
+            11,
+            310026,
+            103241
+          ],
+          [
+            20,
+            529146,
+            173549
+          ]
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "",
+        [
+          [
+            44,
+            958721,
+            331470
+          ],
+          [
+            54,
+            1168819,
+            398408
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          6,
+          8,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "家具",
+        [
+          [
+            19,
+            537155,
+            181679
+          ],
+          [
+            19,
+            563763,
+            186407
+          ]
+        ],
+        [
+          0,
+          5,
+          6,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "折叠桌",
+        [
+          [
+            12,
+            409544,
+            141904
+          ],
+          [
+            11,
+            404750,
+            136465
+          ]
+        ],
+        [
+          1,
+          3,
+          5,
+          6
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "月亮椅",
+        [
+          [
+            7,
+            127611,
+            39775
+          ],
+          [
+            8,
+            159013,
+            49942
+          ]
+        ],
+        [
+          0,
+          1,
+          4,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "照明",
+        [
+          [
+            13,
+            188266,
+            66639
+          ],
+          [
+            17,
+            181820,
+            67677
+          ]
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "营地灯",
+        [
+          [
+            9,
+            155741,
+            53995
+          ],
+          [
+            7,
+            93954,
+            35132
+          ]
+        ],
+        [
+          4,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "头灯",
+        [
+          [
+            4,
+            32525,
+            12644
+          ],
+          [
+            10,
+            87866,
+            32545
+          ]
+        ],
+        [
+          0,
+          2,
+          5,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "炊具",
+        [
+          [
+            12,
+            233300,
+            83152
+          ],
+          [
+            18,
+            423236,
+            144324
+          ]
+        ],
+        [
+          1,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "手冲壶",
+        [
+          [
+            7,
+            123813,
+            47808
+          ],
+          [
+            6,
+            94624,
+            37952
+          ]
+        ],
+        [
+          4,
+          5,
+          6,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-10-19",
+        "西南",
+        "双耳锅",
+        [
+          [
+            5,
+            109487,
+            35344
+          ],
+          [
+            12,
+            328612,
+            106372
+          ]
+        ],
+        [
+          1,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "",
+        [
+          [
+            460,
+            9661852,
+            3396784
+          ],
+          [
+            466,
+            9731772,
+            3398053
+          ]
+        ],
+        [],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "家具",
+        [
+          [
+            155,
+            4211403,
+            1407439
+          ],
+          [
+            163,
+            4380452,
+            1459664
+          ]
+        ],
+        [
+          2,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "折叠桌",
+        [
+          [
+            75,
+            2675110,
+            917372
+          ],
+          [
+            69,
+            2470888,
+            847289
+          ]
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "月亮椅",
+        [
+          [
+            80,
+            1536293,
+            490067
+          ],
+          [
+            94,
+            1909564,
+            612375
+          ]
+        ],
+        [
+          2,
+          6,
+          7,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "照明",
+        [
+          [
+            145,
+            1848663,
+            687486
+          ],
+          [
+            146,
+            1815976,
+            665984
+          ]
+        ],
+        [
+          5,
+          6,
+          8,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "营地灯",
+        [
+          [
+            67,
+            1018158,
+            362938
+          ],
+          [
+            67,
+            1074008,
+            377970
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "头灯",
+        [
+          [
+            78,
+            830505,
+            324548
+          ],
+          [
+            79,
+            741968,
+            288014
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "炊具",
+        [
+          [
+            160,
+            3601786,
+            1301859
+          ],
+          [
+            157,
+            3535344,
+            1272405
+          ]
+        ],
+        [
+          0,
+          1,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "手冲壶",
+        [
+          [
+            77,
+            1499336,
+            604774
+          ],
+          [
+            75,
+            1429789,
+            572892
+          ]
+        ],
+        [
+          1,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "",
+        "双耳锅",
+        [
+          [
+            83,
+            2102450,
+            697085
+          ],
+          [
+            82,
+            2105555,
+            699513
+          ]
+        ],
+        [
+          0,
+          3,
+          7,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "",
+        [
+          [
+            172,
+            3582311,
+            1262806
+          ],
+          [
+            177,
+            3675550,
+            1296243
+          ]
+        ],
+        [
+          4,
+          8,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "家具",
+        [
+          [
+            60,
+            1694221,
+            565408
+          ],
+          [
+            51,
+            1430753,
+            480349
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "折叠桌",
+        [
+          [
+            30,
+            1103840,
+            377992
+          ],
+          [
+            21,
+            787461,
+            272376
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "月亮椅",
+        [
+          [
+            30,
+            590381,
+            187416
+          ],
+          [
+            30,
+            643292,
+            207973
+          ]
+        ],
+        [
+          4,
+          5,
+          7,
+          8,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "照明",
+        [
+          [
+            62,
+            748483,
+            282590
+          ],
+          [
+            58,
+            658504,
+            242964
+          ]
+        ],
+        [
+          0,
+          4,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "营地灯",
+        [
+          [
+            22,
+            326388,
+            116778
+          ],
+          [
+            21,
+            310079,
+            109379
+          ]
+        ],
+        [
+          0,
+          7,
+          8,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "头灯",
+        [
+          [
+            40,
+            422095,
+            165812
+          ],
+          [
+            37,
+            348425,
+            133585
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "炊具",
+        [
+          [
+            50,
+            1139607,
+            414808
+          ],
+          [
+            68,
+            1586293,
+            572930
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "手冲壶",
+        [
+          [
+            26,
+            565688,
+            226218
+          ],
+          [
+            32,
+            632184,
+            256241
+          ]
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华东",
+        "双耳锅",
+        [
+          [
+            24,
+            573919,
+            188590
+          ],
+          [
+            36,
+            954109,
+            316689
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "",
+        [
+          [
+            157,
+            3318244,
+            1167477
+          ],
+          [
+            169,
+            3656900,
+            1264372
+          ]
+        ],
+        [
+          2,
+          4
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "家具",
+        [
+          [
+            57,
+            1569453,
+            530795
+          ],
+          [
+            66,
+            1797390,
+            591701
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "折叠桌",
+        [
+          [
+            32,
+            1136290,
+            390885
+          ],
+          [
+            27,
+            985146,
+            335236
+          ]
+        ],
+        [
+          4,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "月亮椅",
+        [
+          [
+            25,
+            433163,
+            139910
+          ],
+          [
+            39,
+            812244,
+            256465
+          ]
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "照明",
+        [
+          [
+            47,
+            590973,
+            219079
+          ],
+          [
+            50,
+            685792,
+            250085
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "营地灯",
+        [
+          [
+            24,
+            351964,
+            124630
+          ],
+          [
+            27,
+            463108,
+            161910
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "头灯",
+        [
+          [
+            23,
+            239009,
+            94449
+          ],
+          [
+            23,
+            222684,
+            88175
+          ]
+        ],
+        [
+          1,
+          3,
+          4,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "炊具",
+        [
+          [
+            53,
+            1157818,
+            417603
+          ],
+          [
+            53,
+            1173718,
+            422586
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "手冲壶",
+        [
+          [
+            25,
+            429920,
+            176323
+          ],
+          [
+            23,
+            441785,
+            178347
+          ]
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华南",
+        "双耳锅",
+        [
+          [
+            28,
+            727898,
+            241280
+          ],
+          [
+            30,
+            731933,
+            244239
+          ]
+        ],
+        [
+          0,
+          3,
+          5,
+          7,
+          8,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "",
+        [
+          [
+            92,
+            2006633,
+            706940
+          ],
+          [
+            76,
+            1440601,
+            505968
+          ]
+        ],
+        [
+          0,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "家具",
+        [
+          [
+            26,
+            707758,
+            235174
+          ],
+          [
+            27,
+            615154,
+            205935
+          ]
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "折叠桌",
+        [
+          [
+            13,
+            434980,
+            148495
+          ],
+          [
+            9,
+            288737,
+            97773
+          ]
+        ],
+        [
+          4,
+          5,
+          8
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "月亮椅",
+        [
+          [
+            13,
+            272778,
+            86679
+          ],
+          [
+            18,
+            326417,
+            108162
+          ]
+        ],
+        [
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "照明",
+        [
+          [
+            28,
+            378142,
+            138510
+          ],
+          [
+            25,
+            283414,
+            106296
+          ]
+        ],
+        [
+          0,
+          4,
+          5,
+          7,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "营地灯",
+        [
+          [
+            13,
+            208741,
+            74223
+          ],
+          [
+            10,
+            145080,
+            52686
+          ]
+        ],
+        [
+          1,
+          2,
+          7,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "头灯",
+        [
+          [
+            15,
+            169401,
+            64287
+          ],
+          [
+            15,
+            138334,
+            53610
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          10,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "炊具",
+        [
+          [
+            38,
+            920733,
+            333256
+          ],
+          [
+            24,
+            542033,
+            193737
+          ]
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "手冲壶",
+        [
+          [
+            18,
+            362767,
+            145798
+          ],
+          [
+            13,
+            232007,
+            90496
+          ]
+        ],
+        [
+          0,
+          1,
+          7,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "华北",
+        "双耳锅",
+        [
+          [
+            20,
+            557966,
+            187458
+          ],
+          [
+            11,
+            310026,
+            103241
+          ]
+        ],
+        [
+          4,
+          6,
+          9,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "",
+        [
+          [
+            39,
+            754664,
+            259561
+          ],
+          [
+            44,
+            958721,
+            331470
+          ]
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "家具",
+        [
+          [
+            12,
+            239971,
+            76062
+          ],
+          [
+            19,
+            537155,
+            181679
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          6,
+          8,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "折叠桌",
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            409544,
+            141904
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "月亮椅",
+        [
+          [
+            12,
+            239971,
+            76062
+          ],
+          [
+            7,
+            127611,
+            39775
+          ]
+        ],
+        [
+          6,
+          8,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "照明",
+        [
+          [
+            8,
+            131065,
+            47307
+          ],
+          [
+            13,
+            188266,
+            66639
+          ]
+        ],
+        [
+          2,
+          4,
+          9,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "营地灯",
+        [
+          [
+            8,
+            131065,
+            47307
+          ],
+          [
+            9,
+            155741,
+            53995
+          ]
+        ],
+        [
+          1,
+          2,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "头灯",
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            32525,
+            12644
+          ]
+        ],
+        [
+          1,
+          4,
+          9,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "炊具",
+        [
+          [
+            19,
+            383628,
+            136192
+          ],
+          [
+            12,
+            233300,
+            83152
+          ]
+        ],
+        [
+          2,
+          7,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "手冲壶",
+        [
+          [
+            8,
+            140961,
+            56435
+          ],
+          [
+            7,
+            123813,
+            47808
+          ]
+        ],
+        [
+          2,
+          10,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-02",
+        "西南",
+        "双耳锅",
+        [
+          [
+            11,
+            242667,
+            79757
+          ],
+          [
+            5,
+            109487,
+            35344
+          ]
+        ],
+        [
+          3,
+          7
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "",
+        [
+          [
+            497,
+            10318451,
+            3620239
+          ],
+          [
+            460,
+            9661852,
+            3396784
+          ]
+        ],
+        [
+          5,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "家具",
+        [
+          [
+            181,
+            4763040,
+            1588356
+          ],
+          [
+            155,
+            4211403,
+            1407439
+          ]
+        ],
+        [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "折叠桌",
+        [
+          [
+            97,
+            3130580,
+            1067485
+          ],
+          [
+            75,
+            2675110,
+            917372
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "月亮椅",
+        [
+          [
+            84,
+            1632460,
+            520871
+          ],
+          [
+            80,
+            1536293,
+            490067
+          ]
+        ],
+        [
+          1,
+          3,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "照明",
+        [
+          [
+            167,
+            2148564,
+            792093
+          ],
+          [
+            145,
+            1848663,
+            687486
+          ]
+        ],
+        [
+          0,
+          3,
+          7,
+          9,
+          10
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "营地灯",
+        [
+          [
+            90,
+            1370918,
+            488686
+          ],
+          [
+            67,
+            1018158,
+            362938
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "头灯",
+        [
+          [
+            77,
+            777646,
+            303407
+          ],
+          [
+            78,
+            830505,
+            324548
+          ]
+        ],
+        [
+          4,
+          8
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "炊具",
+        [
+          [
+            149,
+            3406847,
+            1239790
+          ],
+          [
+            160,
+            3601786,
+            1301859
+          ]
+        ],
+        [
+          1,
+          5,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "手冲壶",
+        [
+          [
+            80,
+            1576013,
+            636218
+          ],
+          [
+            77,
+            1499336,
+            604774
+          ]
+        ],
+        [
+          0,
+          1,
+          5,
+          6,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "",
+        "双耳锅",
+        [
+          [
+            69,
+            1830834,
+            603572
+          ],
+          [
+            83,
+            2102450,
+            697085
+          ]
+        ],
+        [
+          1,
+          4,
+          7
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "",
+        [
+          [
+            219,
+            4511075,
+            1585716
+          ],
+          [
+            172,
+            3582311,
+            1262806
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "家具",
+        [
+          [
+            76,
+            1951284,
+            651827
+          ],
+          [
+            60,
+            1694221,
+            565408
+          ]
+        ],
+        [
+          0,
+          1,
+          4,
+          6,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "折叠桌",
+        [
+          [
+            43,
+            1360852,
+            463716
+          ],
+          [
+            30,
+            1103840,
+            377992
+          ]
+        ],
+        [
+          2,
+          3,
+          6,
+          7,
+          9,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "月亮椅",
+        [
+          [
+            33,
+            590432,
+            188111
+          ],
+          [
+            30,
+            590381,
+            187416
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "照明",
+        [
+          [
+            79,
+            999223,
+            367629
+          ],
+          [
+            62,
+            748483,
+            282590
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          6,
+          8,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "营地灯",
+        [
+          [
+            38,
+            598109,
+            211635
+          ],
+          [
+            22,
+            326388,
+            116778
+          ]
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "头灯",
+        [
+          [
+            41,
+            401114,
+            155994
+          ],
+          [
+            40,
+            422095,
+            165812
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "炊具",
+        [
+          [
+            64,
+            1560568,
+            566260
+          ],
+          [
+            50,
+            1139607,
+            414808
+          ]
+        ],
+        [
+          0,
+          2,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "手冲壶",
+        [
+          [
+            35,
+            726875,
+            294802
+          ],
+          [
+            26,
+            565688,
+            226218
+          ]
+        ],
+        [
+          0,
+          9,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华东",
+        "双耳锅",
+        [
+          [
+            29,
+            833693,
+            271458
+          ],
+          [
+            24,
+            573919,
+            188590
+          ]
+        ],
+        [
+          2,
+          6,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "",
+        [
+          [
+            146,
+            3006921,
+            1054752
+          ],
+          [
+            157,
+            3318244,
+            1167477
+          ]
+        ],
+        [
+          2,
+          5
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "家具",
+        [
+          [
+            49,
+            1250196,
+            415061
+          ],
+          [
+            57,
+            1569453,
+            530795
+          ]
+        ],
+        [
+          1,
+          5,
+          7,
+          8,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "折叠桌",
+        [
+          [
+            24,
+            755053,
+            258752
+          ],
+          [
+            32,
+            1136290,
+            390885
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "月亮椅",
+        [
+          [
+            25,
+            495143,
+            156309
+          ],
+          [
+            25,
+            433163,
+            139910
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "照明",
+        [
+          [
+            42,
+            529258,
+            196625
+          ],
+          [
+            47,
+            590973,
+            219079
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          6,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "营地灯",
+        [
+          [
+            21,
+            297569,
+            104251
+          ],
+          [
+            24,
+            351964,
+            124630
+          ]
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          8,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "头灯",
+        [
+          [
+            21,
+            231689,
+            92374
+          ],
+          [
+            23,
+            239009,
+            94449
+          ]
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          8,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "炊具",
+        [
+          [
+            55,
+            1227467,
+            443066
+          ],
+          [
+            53,
+            1157818,
+            417603
+          ]
+        ],
+        [
+          1,
+          2,
+          5,
+          7,
+          8,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "手冲壶",
+        [
+          [
+            25,
+            472870,
+            190936
+          ],
+          [
+            25,
+            429920,
+            176323
+          ]
+        ],
+        [
+          1,
+          2,
+          6,
+          7,
+          9,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华南",
+        "双耳锅",
+        [
+          [
+            30,
+            754597,
+            252130
+          ],
+          [
+            28,
+            727898,
+            241280
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "",
+        [
+          [
+            84,
+            1698218,
+            600353
+          ],
+          [
+            92,
+            2006633,
+            706940
+          ]
+        ],
+        [
+          3,
+          6,
+          8,
+          9
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "家具",
+        [
+          [
+            36,
+            1021515,
+            341355
+          ],
+          [
+            26,
+            707758,
+            235174
+          ]
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "折叠桌",
+        [
+          [
+            19,
+            667189,
+            227397
+          ],
+          [
+            13,
+            434980,
+            148495
+          ]
+        ],
+        [
+          0,
+          2,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "月亮椅",
+        [
+          [
+            17,
+            354326,
+            113958
+          ],
+          [
+            13,
+            272778,
+            86679
+          ]
+        ],
+        [
+          0,
+          2,
+          4,
+          5,
+          8,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "照明",
+        [
+          [
+            34,
+            410327,
+            152531
+          ],
+          [
+            28,
+            378142,
+            138510
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          9,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "营地灯",
+        [
+          [
+            19,
+            265484,
+            97492
+          ],
+          [
+            13,
+            208741,
+            74223
+          ]
+        ],
+        [
+          4,
+          5,
+          9,
+          10,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "头灯",
+        [
+          [
+            15,
+            144843,
+            55039
+          ],
+          [
+            15,
+            169401,
+            64287
+          ]
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "炊具",
+        [
+          [
+            14,
+            266376,
+            106467
+          ],
+          [
+            38,
+            920733,
+            333256
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "手冲壶",
+        [
+          [
+            14,
+            266376,
+            106467
+          ],
+          [
+            18,
+            362767,
+            145798
+          ]
+        ],
+        [
+          1,
+          4,
+          5,
+          6,
+          8,
+          9,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "华北",
+        "双耳锅",
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            557966,
+            187458
+          ]
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "",
+        [
+          [
+            48,
+            1102237,
+            379418
+          ],
+          [
+            39,
+            754664,
+            259561
+          ]
+        ],
+        [
+          1,
+          3,
+          5,
+          6,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "家具",
+        [
+          [
+            20,
+            540045,
+            180113
+          ],
+          [
+            12,
+            239971,
+            76062
+          ]
+        ],
+        [
+          3,
+          5,
+          9,
+          10,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "折叠桌",
+        [
+          [
+            11,
+            347486,
+            117620
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "月亮椅",
+        [
+          [
+            9,
+            192559,
+            62493
+          ],
+          [
+            12,
+            239971,
+            76062
+          ]
+        ],
+        [
+          2,
+          3,
+          5,
+          9,
+          10,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "照明",
+        [
+          [
+            12,
+            209756,
+            75308
+          ],
+          [
+            8,
+            131065,
+            47307
+          ]
+        ],
+        [
+          0,
+          1,
+          5,
+          10,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "营地灯",
+        [
+          [
+            12,
+            209756,
+            75308
+          ],
+          [
+            8,
+            131065,
+            47307
+          ]
+        ],
+        [
+          0,
+          1,
+          5,
+          10,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "头灯",
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "炊具",
+        [
+          [
+            16,
+            352436,
+            123997
+          ],
+          [
+            19,
+            383628,
+            136192
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          5,
+          7,
+          10,
+          11,
+          12
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "手冲壶",
+        [
+          [
+            6,
+            109892,
+            44013
+          ],
+          [
+            8,
+            140961,
+            56435
+          ]
+        ],
+        [
+          0,
+          1,
+          3,
+          11,
+          12,
+          13
+        ],
+        390
+      ],
+      [
+        "2026-11-16",
+        "西南",
+        "双耳锅",
+        [
+          [
+            10,
+            242544,
+            79984
+          ],
+          [
+            11,
+            242667,
+            79757
+          ]
+        ],
+        [
+          1,
+          5,
+          12,
+          13
+        ],
+        390
+      ]
+    ]
+  }
+}
